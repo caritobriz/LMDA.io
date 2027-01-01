@@ -1,0 +1,100 @@
+<!DOCTYPE html><html lang="es"><meta name="robots" content="noindex,follow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Studio 2 · 360°</title>
+<style>
+@font-face{font-family:DM;src:url(/LMDA.io/fonts/DMSans_400Regular.woff)}
+*{box-sizing:border-box}body{overflow:hidden;margin:0;background:#102c24;color:white;font:16px DM,Arial,sans-serif}#room{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none}
+#room:active{cursor:grabbing}
+#cube{display:block;width:100%;height:100%}
+footer,header {position:fixed;left:0;right:0;display:flex;align-items:center;pointer-events:none;gap:15px;padding:18px 4vw}
+header{top:0;gap:6px;background:linear-gradient(#081813bd,transparent);justify-content:space-between;padding-bottom:55px}
+footer{bottom:0;flex-wrap:wrap;justify-content:center;gap:7px;background:linear-gradient(transparent,#081813ac);padding-top:48px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+footer div{width:100%;text-align:center;text-shadow:0 1px 3px #000,0 0 12px black;margin-bottom:4px}
+button{border:none;pointer-events:auto;cursor:pointer;color:#173b32;background:#faf7efed;padding:12px 18px;min-height:42px;font:inherit;border-radius:32px}
+button[aria-pressed=true]{background:#ac4929;color:white}
+button:hover{box-shadow:0 0 0 2px #faf7ef}
+#movie{position:fixed;inset:0;background:#0d1f19;width:100%;height:100%}
+[hidden]{display:none!important}#pending{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-shadow:0 1px 8px #000}
+@media(max-width:600px),(max-height:500px){body{font-size:13px}footer{gap:4px;padding:25px 2px 14px}button{padding:9px 10px;min-height:38px}header{padding:11px 13px 30px}footer div{font-size:13px}}
+@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular.woff)}:root{--glaze:rgba(26,23,19,.72);--deep:#2a251c;--ivory:#fffaee}html,body{font-family:Jost,sans-serif;background:#201f1b}button{font-weight:400}h1,h2{font-family:Gar,Georgia,serif}.mini{font-weight:400;letter-spacing:.23em}.menu button,.primary,#oldbar button{font-weight:400}.logo{display:none}#dest button{font-weight:400}#dest button[aria-pressed=true]{background:#fff7e8;color:#28241b}#loading{background:#25231e}
+header{background:linear-gradient(#150d0aa1,transparent)}
+header button{background:#191712a6;backdrop-filter:blur(10px);border:1px solid #fff7;color:white}
+footer{background:linear-gradient(transparent,#140f0aab)}
+footer button{color:white;background:#211a12b9;border:1px solid #fff5;backdrop-filter:blur(10px)}footer button[aria-pressed=true]{background:#fff6e9;color:#28241b}
+@media(max-width:550px){footer{padding:30px 6px 15px;gap:3px}footer button{padding:5px 8px;font-size:13px;min-height:38px}footer div{font-size:13px}header{font-size:14px}header button{font-size:13px}}
+</style><style id="dorada">:root{--glaze:#1a1814c7;--ivory:#F2EBDD;--deep:#0D0C0A}body{background:#0D0C0A}#loading,#movie{background:#0D0C0A}header button,footer button,#zones button,#dest button,#nav,#tools button,#zoom{border-radius:2px}#dest button[aria-pressed=true],footer button[aria-pressed=true],#zones [aria-pressed=true],.primary{background:#C2A064!important;color:#0D0C0A!important;border-color:#C2A064}#nav,footer button,#tools button{border-color:#C2A06490}button:focus-visible{outline:2px solid #C2A064;outline-offset:2px}</style>
+<main id="room" role="application" tabindex="0"><canvas id="cube"></canvas></main><span id="pending">Studio 2 · 360°</span>
+<video id="movie"  controls playsinline preload="none" muted hidden></video>
+<header><span id="lab"></span><button id="walk" style="margin-left:auto"></button><button id="mode"></button></header>
+<footer><div></div></footer>
+<script>
+const en=location.search.includes('lang=en'), L=(a,b)=>en?b:a, $=id=>document.getElementById(id);
+document.documentElement.lang=en?'en':'es';
+const root=$('room'),cube=$('cube'),foot=document.querySelector('footer'),movie=$('movie'),mode=$('mode');
+const tips=L('Arrastra para mirar y elige una zona para moverte.','Drag to look around. Choose a spot to move.');
+foot.querySelector('div').textContent=tips;root.setAttribute('aria-label',tips);
+const names=L(['Entrada','Cama','Cocina','Baño','Ventana'],['Entry','Bed','Kitchen','Bath','Window']);
+const angles=['Y(0','Y(-90','Y(-180','Y(90','X(-90','X(90'];
+let a=0,b=0,d=0,n=-1,seq=0,drag;
+const ctx=cube.getContext('2d',{alpha:false});
+let edge=1152,pano,frame=0,timer;
+function raster(preview){
+ if(!pano||!innerWidth||!innerHeight)return;
+ const k=Math.min(1.65,(preview?820:2130)/Math.max(innerWidth,innerHeight));
+ const W=Math.round(innerWidth*k),H=Math.round(innerHeight*k);
+ if(cube.width!==W||cube.height!==H){cube.width=W;cube.height=H}
+ const data=ctx.createImageData(W,H),pix=new Uint32Array(data.data.buffer),rad=Math.PI/180;
+ const sa=Math.sin(a*rad),ca=Math.cos(a*rad),sb=Math.sin(b*rad),cb=Math.cos(b*rad),dx=1/(k*d);
+ let off=0;
+ for(let j=0;j<H;j++){
+  const v=(j+.5-H/2)*dx,y=sb+v*cb,near=cb-v*sb,ay=Math.abs(y);
+  let x=sa*near+ca*(.5-W/2)*dx,z=ca*near-sa*(.5-W/2)*dx;
+  for(let i=0;i<W;i++,x+=ca*dx,z-=sa*dx){
+   const ax=Math.abs(x),az=Math.abs(z);let face,u,t,m;
+   if(ax>=ay&&ax>=az){face=x>0?1:3;u=x>0?-z:z;t=y;m=ax}
+   else if(az>=ay){face=z>0?0:2;u=z>0?x:-x;t=y;m=az}
+   else{face=y>0?5:4;u=x;t=y>0?-z:z;m=ay}
+   const f=(.5*edge-.001)/m,fx=Math.max(0,Math.min(edge-1.001,(edge-1)*.5+u*f)),fy=Math.max(0,Math.min(edge-1.001,(edge-1)*.5+t*f)),im=pano[face];
+   if(preview){pix[off++]=im[((fy+.5)|0)*edge+((fx+.5)|0)];continue}
+   const ix=Math.min(edge-2,fx|0),iy=Math.min(edge-2,fy|0),row=iy*edge+ix;
+   const wx=Math.max(0,Math.min(256,((fx-ix)*256)|0)),wy=Math.max(0,Math.min(256,((fy-iy)*256)|0));
+   const tl=im[row],tr=im[row+1],bl=im[row+edge],br=im[row+edge+1],M=0xff00ff,G=0x00ff00;
+   const ab=((((tl&M)*(256-wx)+(tr&M)*wx)>>>8)&M)|((((tl&G)*(256-wx)+(tr&G)*wx)>>>8)&G);
+   const cd=((((bl&M)*(256-wx)+(br&M)*wx)>>>8)&M)|((((bl&G)*(256-wx)+(br&G)*wx)>>>8)&G);
+   pix[off++]=0xff000000|((((ab&M)*(256-wy)+(cd&M)*wy)>>>8)&M)|((((ab&G)*(256-wy)+(cd&G)*wy)>>>8)&G);
+  }
+ }
+ ctx.putImageData(data,0,0)
+}
+function draw(){
+ b=Math.max(-84,Math.min(84,b));
+ if(!frame)frame=requestAnimationFrame(()=>{frame=0;raster(true)});
+ clearTimeout(timer);timer=setTimeout(()=>raster(false),145);
+}
+function resize(){d=Math.min(innerHeight*.85,Math.max(innerHeight*.56,innerWidth*.404));draw()}
+function bake(pics){
+ edge=pics[0].naturalWidth;
+ const tile=document.createElement('canvas');tile.width=tile.height=edge;
+ const c=tile.getContext('2d',{willReadFrequently:true,alpha:false});
+ pano=pics.map(im=>{c.drawImage(im,0,0,edge,edge);return new Uint32Array(c.getImageData(0,0,edge,edge).data.buffer)})
+}
+
+resize();window.onresize=resize;
+function video(on){movie.hidden=!on;foot.hidden=on;root.hidden=on;mode.textContent=on?L('Volver a 360°','Back to 360°'):L('▷ Ver video','▷ Watch video');$('lab').textContent=on?'Video':L('Modelo aproximado','Approximate model');if(on)movie.play().catch(()=>{});else movie.pause()}
+$('walk').textContent=L('Caminar','Walk');$('walk').onclick=()=>parent.postMessage('walk',location.origin);
+mode.onclick=()=>parent.postMessage('close2',location.origin);mode.textContent=L('Cerrar ×','Close ×');$('lab').textContent=L('Studio 2 · Recreación 3D','Studio 2 · 3D illustration');
+async function choose(i){
+ const s=++seq;const pics=angles.map((axis,f)=>{let im=new Image();im.src='panos/'+i+'-'+f+'.webp';im.draggable=false;im.alt='';return im});
+ $('pending').hidden=false;
+ try{await Promise.all(pics.map(x=>x.decode()))}catch{if(s===seq){$('pending').hidden=true;$('pending').hidden=false;$('pending').textContent=L('Elige otra zona','Choose another spot')}return}
+ if(s!==seq)return;
+ $('pending').hidden=true;n=i;a=[32,131,-44,45,-40][i];b=[10,17,31,34,20][i];
+ try{bake(pics);raster(false)}catch{$('pending').hidden=false;$('pending').textContent=L('Elige otra zona','Choose another spot');return}root.focus({preventScroll:true});
+ if(!matchMedia('(prefers-reduced-motion: reduce)').matches)root.animate([{opacity:.55},{opacity:1}],{duration:400});
+ foot.querySelectorAll('button').forEach((x,k)=>x.setAttribute('aria-pressed',String(k===i)))
+}
+names.forEach((t,i)=>{let el=document.createElement('button');el.textContent=t;el.onclick=()=>choose(i);foot.append(el)});
+root.onpointerdown=e=>{drag=[e.clientX,e.clientY,a,b];root.setPointerCapture(e.pointerId)};
+root.onpointermove=e=>{if(!drag)return;a=drag[2]+(drag[0]-e.clientX)*70/d;b=drag[3]+(drag[1]-e.clientY)*65/d;draw()};
+root.onlostpointercapture=()=>drag=null;
+window.onkeydown=e=>{if(e.key==="Escape"){mode.click();return}if(!movie.hidden)return;const k=e.key.toLowerCase();if(k=='arrowright'||k=='d')a+=6;else if(k=='arrowleft'||k=='a')a-=6;else if(k=='arrowup')b-=5;else if(k=='arrowdown')b+=5;else if(k=='w'||k=='s')choose((n+(k==='w'?1:4))%5);else if(/^[1-5]$/.test(k))choose(+k-1);else return;e.preventDefault();draw()};
+choose(Math.max(0,Math.min(4,Math.trunc(+new URLSearchParams(location.search).get('zone')||0))))
+</script></html>

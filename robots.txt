@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://caritobriz.github.io/LMDA.io/sitemap.xml

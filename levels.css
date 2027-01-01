@@ -1,0 +1,56 @@
+#niveles{padding:4vw 7vw 7vw;scroll-margin-top:78px;background:#100f0c;color:#f2ebdd;font:400 17px/1.5 Jost,sans-serif}
+#niveles :is(h2,h3){font:italic 400 clamp(52px,6vw,108px)/1 Gar,serif;color:inherit;margin:14px 0;letter-spacing:-.035em}
+#niveles h3{font-size:42px;margin:8px 0}
+#niveles p{margin:0;color:#ddd5c7;font:inherit}
+.lv-grid{display:grid;grid-template-columns:1.37fr 1fr;gap:6vw;margin:28px 0;align-items:start}
+.lv-map{display:grid;grid-template-columns:340fr 175fr;align-items:stretch}
+.lv-map svg{width:100%;height:auto;display:block}
+.lv-buttons{display:grid;grid-template-rows:repeat(7,1fr)}
+.lv-buttons button{display:flex;align-items:center;gap:.7em;padding:0 .65em;font:400 clamp(14px,1.3vw,22px)/1.1 Jost,sans-serif;color:#eee1cb;border:0;border-bottom:1px solid #c2a06440;background:none;cursor:pointer;transition:background .2s}
+.lv-buttons b{font:400 .78em Jost,sans-serif;color:#c2a064}
+.lv-buttons button:hover{background:#302719}
+.lv-buttons button[aria-pressed=true]{background:#d3b47d;color:#100f0c}
+.lv-buttons button[aria-pressed=true] b{color:inherit}
+.lv-map .lit .slab{stroke:#ffd990;stroke-width:4}
+.lv-map .lit .walls{fill:#966329;stroke:#ffe4ab}
+.lv-photo{aspect-ratio:2/1;display:grid;place-items:center;background:#1a1814;color:#c2a064;font-size:48px;margin-bottom:18px;overflow:hidden}
+.lv-photo img{width:100%;height:100%;object-fit:cover;min-height:0}
+#lv-detail .sp-link{margin:6px 20px 0 0}
+#niveles small{display:block;color:#beb6a6;font-size:14px;border-top:1px solid #c2a06445;padding-top:16px}
+@media(max-width:850px){.lv-grid{grid-template-columns:1fr;gap:22px}.lv-map{grid-template-columns:1fr max(116px,34%)}.lv-map svg{height:100%;min-height:308px}.lv-buttons button{font-size:15px;gap:6px;padding:0 5px}.lv-photo{float:left;width:32%;aspect-ratio:1;margin:0 16px 8px 0}#niveles h3{font-size:34px}#niveles{padding:40px 5vw;font-size:16px}#lv-detail p{clear:both}#lv-detail{min-height:235px}}
+.hill-tabs,.hill-bar,.hill-tools{display:flex;gap:8px;align-items:center}
+.hill-tabs{margin:22px 0 16px;border-bottom:1px solid #c2a06447;gap:clamp(12px,3.2vw,48px)}
+#niveles :is(.hill-tabs,.hill) button{font:400 16px/1.25 Jost,sans-serif;color:#f2ebdd;cursor:pointer;padding:0 14px;min-height:44px;min-width:44px;border:1px solid #c2a06466;background:#100f0ced}
+#niveles .hill-tabs button{padding:10px 0;background:none;border:0;border-bottom:2px solid transparent}
+#niveles .hill-tabs button[aria-pressed=true],#niveles .hill-tabs button:hover{color:#e2bd77;border-bottom-color:currentColor}
+#niveles .hill button:hover,#niveles .hill [data-act=play]{background:#d3b47d;color:#13100b}
+.hill[hidden],#niveles[data-hill="1"] :is(.lv-grid,.hill-bar,output),#niveles[data-hill="2"] :is(.hill-tools button:not(:last-child),.lv-map svg){display:none}
+.hill-stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(380px,64svh,780px);background:radial-gradient(ellipse at 50% 58%,#564332,#261f17 55%,#161310)}
+.hill canvas,.hill-bg{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;cursor:grab}
+.hill canvas:active{cursor:grabbing}
+.hill-bg{background:url('/LMDA.io/img/bahia.jpg') center/cover;opacity:0}
+.hill-tools,.hill output{position:absolute;right:14px;top:14px}
+.hill output{left:14px;right:auto;background:#100f0cd9;color:#f2ebdd;padding:8px 14px;font-size:15px}
+.hill-bar{margin-top:12px}.hill-bar input{width:100%;min-width:32px;flex:1;accent-color:#d3b47d;height:36px;cursor:pointer}
+#niveles .hill .hill-note{font-size:14px;color:#beb6a6;margin:12px 0 20px}
+#niveles[data-hill="2"] .hill-stage{background:linear-gradient(#91b7cc,#ffe1ab 47%,#9eb4b2 48%,#3a6773 70%,#354535)}
+#niveles[data-hill="2"] .lv-map{display:block}
+#niveles[data-hill="2"] .lv-buttons{grid-template-columns:1fr 1fr;grid-template-rows:auto}
+#niveles[data-hill="2"] .lv-buttons button{min-height:48px}
+#niveles[data-hill="2"] .lv-grid{grid-template-columns:1fr 1fr}
+#niveles[data-hill="2"] .lv-photo{display:none}
+@media(max-width:850px){
+ #niveles[data-hill="2"] .lv-grid{grid-template-columns:1fr}
+ #niveles .hill-tabs button{font-size:clamp(12px,3.6vw,16px)}
+ #niveles .hill button{padding:0 8px;font-size:14px}
+ .hill-stage{height:52svh;min-height:315px}.hill-tools,.hill output{top:7px;right:7px}.hill output{left:7px;right:auto}
+}
+.hill-tabs{scroll-margin-top:98px}.hill canvas:focus-visible{outline:2px solid #d3b47d;outline-offset:-2px}
+.hill-modes{display:flex;justify-content:center;margin:0 0 14px}
+#niveles .hill-modes [aria-pressed=true]{background:#d3b47d;color:#13100b}
+#niveles[data-hill="1"] .hill-modes,.hill-pad,.hill:not(.walking) .hill-help,.hill.walking :is(input,[data-act=play]){display:none}
+.walking .hill-pad{display:grid;place-items:center;position:absolute;bottom:17px;left:17px;width:100px;height:100px;border-radius:50%;background:#100d0988;border:1px solid #fff9;touch-action:none;user-select:none;cursor:move}
+.hill-pad i{width:42px;height:42px;border-radius:50%;background:#efd6a6;box-shadow:0 4px 10px #0006;pointer-events:none}
+.walking .hill-bar{float:left;margin:6px 12px 0 0}
+#niveles .hill .hill-help{font:16px/1.45 Jost,sans-serif;margin:10px 0;color:#f2ebdd;min-height:50px}
+.hill-note{clear:both}

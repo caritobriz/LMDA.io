@@ -1,0 +1,53 @@
+#header #nav{overflow-y:auto}
+#header #nav .navlinks>a{font-size:clamp(21px,min(4.7vh,6vw),48px)}
+.unit .topnav{gap:1.45vw;font-size:11px}
+.sp-hero,.sp-unit,.shared-page main{background:#0d0c0a;color:#f2ebdd}
+.sp-hero{position:relative;isolation:isolate;overflow:hidden;min-height:83svh;display:flex;align-items:flex-end;justify-content:space-between;padding:9rem 7vw 10svh;touch-action:pan-y pinch-zoom}
+.shared-page .sp-hero{min-height:93svh}
+.sp-scenes,.sp-scene,.sp-hero:after{position:absolute;inset:0;z-index:-2}
+.sp-scene{transition:opacity .85s;z-index:0}
+.sp-scene[aria-hidden=true]{opacity:0}
+.sp-hero:after{content:"";z-index:-1;background:linear-gradient(0deg,#0d0c0ae8,transparent 77%),linear-gradient(90deg,#0d0c0a70,transparent 72%)}
+.sp-hero img,.sp-cards img,.sp-chapter img{width:100%;height:100%;object-fit:cover;display:block}
+.sp-copy :is(h1,h2),.sp-unit h2,.sp-text h2{color:inherit;font:italic 400 clamp(60px,8.4vw,158px)/.93 Gar,serif;letter-spacing:-.045em;text-transform:none;margin:24px 0 36px}
+.sp-label,.sp-link,.sp-jumps a,.sp-control span{font:400 12px/1.5 Jost,sans-serif;letter-spacing:.16em;text-transform:uppercase}
+.sp-label{color:#c2a064}.sp-hero .sp-label{color:#efd6a5}
+.sp-control,.sp-row,.sp-jumps,.sp-tail{display:flex;align-items:center;gap:12px}
+.sp-control span{margin-right:10px}
+.sp-control button{width:48px;height:48px;border-radius:50%;border:1px solid #f2ebdd80;display:grid;place-items:center;color:inherit;transition:.3s}
+.sp-control button:hover{background:#f2ebdd;color:#0d0c0a}
+.sp-jumps,.sp-tail{gap:12px 2.8vw;flex-wrap:wrap}
+.sp-link,.sp-jumps a{display:inline-block;padding:12px 0;border-bottom:1px solid #c2a064;color:inherit}
+.sp-link:hover,.sp-jumps a:hover{color:#e7be79}
+.sp-unit{padding:7vw 6vw;overflow:hidden}
+.sp-unit h2,.sp-text h2{font-size:clamp(49px,6vw,108px)}
+.sp-row{justify-content:space-between;margin-bottom:32px}
+.sp-cards{display:flex;gap:1.8vw;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none}
+.sp-cards a{flex:none;width:32%;scroll-snap-align:start;position:relative;aspect-ratio:1.22;overflow:hidden}
+.sp-cards span{position:absolute;inset:auto 0 0;padding:22% 7% 7%;font:italic clamp(28px,3vw,58px)/1.1 Gar,serif;background:linear-gradient(transparent,#0d0c0ad9);color:#fff}
+.sp-cards img,.sp-chapter img{transition:transform 1s}
+.sp-info{max-width:680px;margin:auto;padding:7vw 24px;text-align:center;color:#dbcdb6;font:italic clamp(24px,2.35vw,42px)/1.24 Gar,serif}
+.sp-chapter{margin:0 7vw 8vw;padding-top:5vw;display:grid;grid-template-columns:1.7fr 1fr;gap:3vw 5vw;border-top:1px solid #c2a06455;scroll-margin-top:82px}
+.sp-chapter:nth-of-type(odd){grid-template-columns:1fr 1.7fr}
+.sp-chapter button{overflow:hidden;position:relative;display:block;width:100%;aspect-ratio:4/3;padding:0;cursor:zoom-in}
+.sp-chapter button:first-of-type{grid-area:1/1/3/2;align-self:center}
+.sp-chapter:nth-of-type(odd) button:first-of-type{grid-column:2}
+.sp-chapter button:last-child{aspect-ratio:3/4;width:70%}
+.sp-chapter button span{position:absolute;bottom:15px;right:15px;border:1px solid #fff9;background:#0005;border-radius:50%;width:40px;line-height:38px;color:white}
+.sp-text h2{margin:20px 0;font-size:clamp(46px,5.2vw,98px)}
+.sp-text p{font:400 16px/1.7 DM,sans-serif;max-width:38ch;color:#decfba}
+.sp-tail{justify-content:center;padding:40px 5vw 75px;background:#1a1814}
+@media(hover:hover){.sp-chapter button:hover img,.sp-cards a:hover img{transform:scale(1.05)}}
+@media(max-width:1150px){.unit .topnav a[href="#ambientes"]{display:none}}
+@media(max-width:830px){
+.sp-hero{flex-direction:column;align-items:flex-start;justify-content:flex-end;gap:32px;padding:125px 6vw 64px}
+.sp-copy :is(h1,h2){font-size:clamp(54px,13vw,90px)}
+.sp-unit{padding:65px 6vw}.sp-cards{gap:14px;margin-right:-6vw;padding-right:6vw}.sp-cards a{width:79%;aspect-ratio:1}
+.sp-control button{width:44px;height:44px}.sp-control{gap:6px}
+.sp-jumps,.sp-tail{gap:8px 18px}.sp-link,.sp-jumps a{font-size:11px;letter-spacing:.1em}
+.sp-chapter,.sp-chapter:nth-of-type(odd){grid-template-columns:1.35fr 1fr;gap:15px;margin:0 6vw 58px;padding-top:42px}
+.sp-text{grid-column:1/-1;margin-bottom:14px}
+.sp-chapter button:first-of-type,.sp-chapter:nth-of-type(odd) button:first-of-type{grid-area:2/1;aspect-ratio:3/4}
+.sp-chapter button:last-child{width:100%;align-self:end}.sp-info{padding:65px 7vw}
+}
+@media(prefers-reduced-motion:reduce){.sp-scene,.sp-chapter img,.sp-cards img{transition:none}}

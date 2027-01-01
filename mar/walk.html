@@ -1,0 +1,27 @@
+<!DOCTYPE html><html lang="es"><meta name="robots" content="noindex,follow"><meta charset="UTF-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover"><title>Studio 3.1 · POV</title>
+<style>
+@font-face{font-family:DM;src:url(/LMDA.io/fonts/DMSans_400Regular.woff)}
+*{box-sizing:border-box}body{overflow:hidden;margin:0;background:#102c24;color:white;font:16px DM,Arial,sans-serif}#room{position:fixed;inset:0;overflow:hidden;touch-action:none;cursor:grab;outline:none}
+#room:active{cursor:grabbing}
+#cube{display:block;width:100%;height:100%}
+footer,header {position:fixed;left:0;right:0;display:flex;align-items:center;pointer-events:none;gap:15px;padding:18px 4vw}
+header{top:0;background:linear-gradient(#081813bd,transparent);justify-content:space-between;padding-bottom:55px}
+footer{bottom:0;flex-wrap:wrap;justify-content:center;gap:7px;background:linear-gradient(transparent,#081813ac);padding-top:48px;padding-bottom:max(20px,env(safe-area-inset-bottom))}
+footer div{width:100%;text-align:center;text-shadow:0 1px 3px #000,0 0 12px black;margin-bottom:4px}
+button{border:none;pointer-events:auto;cursor:pointer;color:#173b32;background:#faf7efed;padding:12px 18px;min-height:42px;font:inherit;border-radius:32px}
+button[aria-pressed=true]{background:#ac4929;color:white}
+button:hover{box-shadow:0 0 0 2px #faf7ef}
+#movie{position:fixed;inset:0;background:#0d1f19;width:100%;height:100%}
+[hidden]{display:none!important}#pending{position:fixed;left:50%;top:50%;transform:translate(-50%,-50%);text-shadow:0 1px 8px #000}
+@media(max-width:600px),(max-height:500px){body{font-size:13px}footer{gap:4px;padding:25px 2px 14px}button{padding:9px 10px;min-height:38px}header{padding:11px 13px 30px}footer div{font-size:13px}}
+@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular.woff)}:root{--glaze:rgba(26,23,19,.72);--deep:#2a251c;--ivory:#fffaee}html,body{font-family:Jost,sans-serif;background:#201f1b}button{font-weight:400}h1,h2{font-family:Gar,Georgia,serif}.mini{font-weight:400;letter-spacing:.23em}.menu button,.primary,#oldbar button{font-weight:400}.logo{display:none}#dest button{font-weight:400}#dest button[aria-pressed=true]{background:#fff7e8;color:#28241b}#loading{background:#25231e}
+header{background:linear-gradient(#150d0aa1,transparent)}
+header button{background:#191712a6;backdrop-filter:blur(10px);border:1px solid #fff7;color:white}
+footer{background:linear-gradient(transparent,#140f0aab)}
+footer button{color:white;background:#211a12b9;border:1px solid #fff5;backdrop-filter:blur(10px)}footer button[aria-pressed=true]{background:#fff6e9;color:#28241b}
+@media(max-width:550px){footer{padding:30px 6px 15px;gap:3px}footer button{padding:5px 8px;font-size:13px;min-height:38px}footer div{font-size:13px}header{font-size:14px}header button{font-size:13px}}
+</style><style id="dorada">:root{--glaze:#1a1814c7;--ivory:#F2EBDD;--deep:#0D0C0A}body{background:#0D0C0A}#loading,#movie{background:#0D0C0A}header button,footer button,#zones button,#dest button,#nav,#tools button,#zoom{border-radius:2px}#dest button[aria-pressed=true],footer button[aria-pressed=true],#zones [aria-pressed=true],.primary{background:#C2A064!important;color:#0D0C0A!important;border-color:#C2A064}#nav,footer button,#tools button{border-color:#C2A06490}button:focus-visible{outline:2px solid #C2A064;outline-offset:2px}</style>
+<main id="room" role="application" tabindex="0"><canvas id="cube"></canvas></main><span id="pending">Studio 3.1 · POV</span>
+<video id="movie"  controls playsinline preload="none" muted hidden></video>
+<style>button{touch-action:none;user-select:none}#lab{margin-right:auto;font-size:14px}</style><header><span id="lab"></span><button id="pano">360°</button><button id="mode" aria-label="Cerrar / Close">✕</button></header>
+<footer><div></div><button id="guide">▷</button><nav id="dest"><button id="reset"></button></nav><button data-k="arrowleft">↶</button><button data-k="w">↑</button><button data-k="s">↓</button><button data-k="arrowright">↷</button></footer><script src="/LMDA.io/mar/surface.js"></script><script src="walk.js"></script></html>

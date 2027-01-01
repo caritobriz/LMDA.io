@@ -1,0 +1,32 @@
+.float:has(#ask35){display:flex;align-items:center;gap:8px}
+#ask35,#magia35{background:#12110f;color:#f2ebdd;border:1px solid #b49359;box-shadow:0 8px 40px #0005}
+#ask35{display:flex;align-items:center;justify-content:center;gap:7px;padding:0 16px;height:48px;font:italic 24px Gar,serif;border-radius:32px;cursor:pointer}
+#ask35:hover{background:#31281b}
+#magia35{position:fixed;inset:auto max(16px,3vw) max(16px,4dvh) auto;margin:0;padding:0;width:min(420px,96vw);height:min(670px,90dvh);max-height:94dvh;max-width:96vw;overflow:hidden;border-radius:22px;text-align:left;font:15px/1.45 DM,sans-serif;letter-spacing:normal}
+#magia35[open]{display:flex;flex-direction:column}
+#magia35::backdrop{background:#08060159}
+#magia35 :is(button,a){cursor:pointer;color:inherit;text-decoration:none;font:inherit;letter-spacing:normal}
+#magia35 .m35head{display:flex;align-items:center;gap:11px;padding:13px 17px;border-bottom:1px solid #c2a06447}
+#magia35 strong{font:italic 27px/1.08 Gar,serif;color:#f2ebdd}
+#magia35 small{display:block;font:13px/1.4 DM,sans-serif;color:#dfc18b}
+#magia35 .m35reset{margin-left:auto;font-size:13px;color:#dfc18b;padding:8px 0}
+#magia35 .m35x{font-size:27px;width:38px}
+#magia35 .m35log{position:relative;flex:1;min-height:0;overflow:auto;overscroll-behavior:contain;padding:16px 18px}
+#magia35 p{margin:0 0 10px;color:inherit;font:15px/1.5 DM,sans-serif;max-width:100%;overflow-wrap:anywhere}
+#magia35 .m35me{border-radius:14px 14px 3px 14px;margin:10px 0 16px auto;background:#3d3221;padding:9px 13px;width:fit-content;max-width:88%}
+#magia35 .m35card{padding:14px;margin:14px 0;border:1px solid #c2a06452;background:#1a1814;border-radius:14px}
+#magia35 .m35card>div{display:flex;align-items:center;gap:13px;flex-wrap:wrap}
+#magia35 .m35card img{object-fit:cover;width:72px;height:58px;border-radius:7px}
+#magia35 .m35card p{margin:12px 0;font-size:14px}
+#magia35 .m35log a{display:block;padding:10px 0;color:#e4c88e;font-size:14px}
+#magia35 .m35card a:last-child{margin-left:auto}
+#magia35 a:hover{text-decoration:underline}
+#magia35 .m35quick{display:flex;gap:6px;flex-wrap:wrap;padding:10px 14px;border-top:1px solid #c2a06433}
+#magia35 .m35quick button{font-size:13px;padding:8px 11px;border:1px solid #947848;border-radius:24px;color:#ebd5ad}
+#magia35 .m35quick button:hover{background:#352b1b}
+#magia35 form{display:flex;gap:6px;padding:0 14px}
+#magia35 input{min-width:0;flex:1;border:1px solid #c2a06467;background:#24211c;color:#fff;padding:10px 14px;font:16px DM,sans-serif;border-radius:25px}
+#magia35 form button{background:#cfb07a;color:#0d0c0a;border-radius:50%;width:44px;height:44px;font-size:24px}
+#magia35 .m35wa{text-align:center;padding:12px 0;color:#dfc18b;font-size:14px}
+@media(max-width:600px){#magia35{right:2vw;bottom:max(2dvh,env(safe-area-inset-bottom));height:92dvh}#ask35{height:42px;padding:0 10px;font-size:21px}#ask35 img{width:20px}.float:has(#ask35){right:14px}}
+@media(max-height:540px){#magia35 .m35head{padding:3px 14px}#magia35 .m35quick{flex-wrap:nowrap;overflow:auto;white-space:nowrap;padding:4px 10px}#magia35 .m35wa{padding:4px}}

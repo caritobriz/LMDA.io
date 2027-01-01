@@ -1,0 +1,186 @@
+<!doctype html><html lang="es"><head>
+<meta name="robots" content="noindex,follow"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1,viewport-fit=cover">
+<title>Studio 1 · La Magia del Atardecer</title>
+<style>
+*{box-sizing:border-box}body{margin:0;background:#faf7f0;color:#183f39;font:16px/1.45 -apple-system,BlinkMacSystemFont,Arial,sans-serif}main{max-width:1550px;margin:0 auto;padding:18px 4vw 24px}
+header,nav,.row,.bottom,.tools{display:flex;align-items:center;justify-content:space-between;gap:10px}
+header{border-bottom:1px solid #dacdbb;padding:4px 0 18px;margin-bottom:22px}
+.brand{display:flex;gap:17px;align-items:center;font-size:14px;font-weight:700;letter-spacing:1.5px}
+small{font-size:11px;letter-spacing:2.1px;text-transform:uppercase;display:block;color:#a44929;font-weight:650;margin-top:2px}
+h1,h2{font-family:Georgia,serif;font-weight:400;margin:0;line-height:1.12}
+h1{font-size:clamp(32px,4.5vw,58px);letter-spacing:-1.8px}h2{font-size:clamp(26px,2.1vw,36px);margin:9px 0}
+.gallery{display:grid;grid-template-columns:1.27fr 1fr;gap:3.4vw;align-items:start}
+button{cursor:pointer;color:inherit;background:transparent;border:1px solid #b4bbaa;border-radius:50px;font:inherit;font-size:14px;min-height:40px;padding:8px 14px}
+button:hover,button:focus-visible{background:#f3eadd;border-color:#954526}button.active{background:#163e38;color:white;border-color:#163e38}
+.tools{gap:6px}.tools button,.arrow{display:grid;place-items:center;padding:0;width:40px;height:40px;font-size:22px}
+#stage{position:relative;display:grid;place-items:center;height:clamp(420px,64vh,850px);margin-top:8px;background:radial-gradient(#fffefa,#f2eee5);overflow:hidden;border-radius:4px}
+canvas,#map,#still{width:100%;height:100%;position:absolute;object-fit:contain}canvas{cursor:grab;touch-action:none;filter:drop-shadow(0 7px 7px #654a342d)}
+canvas:active{cursor:grabbing}
+p{margin:0;font-size:14px;color:#54615b}
+#tip{margin-top:9px;text-align:center} #spots{display:flex;justify-content:center;flex-wrap:wrap;margin-top:10px;gap:6px} #spots button{font-size:13px;min-height:36px;padding:6px 12px}#photo{width:100%;height:clamp(255px,42vh,620px);object-fit:contain;display:block;background:#eee9df;border-radius:4px}
+#strip{display:grid;grid-template-columns:repeat(6,1fr);gap:7px;margin:11px 0 19px}
+#strip button{padding:0;border:2px solid transparent;overflow:hidden;border-radius:4px;aspect-ratio:1.22;min-height:0}
+#strip button.active{border-color:#b65230;box-shadow:0 0 0 1px #b65230}
+#strip img{width:100%;height:100%;object-fit:cover;display:block}
+#caption{min-height:45px;font-size:16px;color:#354b44}
+.bottom{border-top:1px solid #dacdbb;padding:15px 0 0;margin-top:20px;font-size:13px;color:#69726a}
+[hidden]{display:none!important}
+@media(max-width:850px){
+main{padding:15px 16px}.gallery{grid-template-columns:1fr;gap:24px}.brand{font-size:10px;letter-spacing:.8px;gap:8px}.brand svg{width:35px}.brand small{font-size:9px;letter-spacing:1px}header{margin-bottom:12px;padding-bottom:10px}
+#stage{height:clamp(310px,105vw,58vh)}#photo{height:clamp(220px,68vw,50vh)}.bottom{align-items:start;flex-direction:column}#strip{margin-bottom:10px}button{padding:7px 12px}.tools button{width:36px;height:36px;min-height:36px}
+}
+</style><style id="dorada">:root{--glaze:#1a1814c7;--ivory:#F2EBDD;--deep:#0D0C0A}body{background:#0D0C0A}#loading,#movie{background:#0D0C0A}header button,footer button,#zones button,#dest button,#nav,#tools button,#zoom{border-radius:2px}#dest button[aria-pressed=true],footer button[aria-pressed=true],#zones [aria-pressed=true],.primary{background:#C2A064!important;color:#0D0C0A!important;border-color:#C2A064}#nav,footer button,#tools button{border-color:#C2A06490}button:focus-visible{outline:2px solid #C2A064;outline-offset:2px}</style><style>
+@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular_Italic.woff);font-style:italic}
+@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}
+body{font-family:Jost,Arial,sans-serif;color:#F2EBDD}h1,h2{font-family:Gar,Georgia,serif;font-style:italic}
+button{border-radius:1px;border-color:#8c6f3a}p,#caption,.bottom{color:#ddd4c3}small{color:#c2a064}
+#strip button.active,button.active,button:hover,button:focus-visible{border-color:#C2A064;background:#C2A064;color:#0D0C0A;box-shadow:none}
+.brand svg,.brand svg *{stroke:#C2A064}.brand,.brand small{font-weight:400}.bottom,header{border-color:#8C6F3A80}#stage,#photo{border-radius:0}
+@media(max-width:520px){.tools{gap:4px}#three,#two{padding-inline:8px!important}.brand{max-width:50%}h1{font-size:28px}}
+</style></head>
+<body><main><header><div class="brand"><svg viewBox="-46 -46 92 84" width="56" stroke="#ab4b2c" stroke-linecap="round" stroke-width="3" fill="none" aria-hidden="true"><path d="M-24 1a24 24 0 0 1 48 0M-42 0h8M-35 -19l7 4M-21 -36l4 7M0 -42v8M21 -36l-4 7M35 -19l-7 4M42 0h-8"/><path d="M-42 7H42M-31 17H31M-15 27H15" stroke="#18463b"/></svg><div>LA MAGIA DEL ATARDECER<small>Taganga · Santa Marta</small></div></div><h1>Studio 1</h1></header>
+<div class="gallery"><section><nav><div class="tools"><button style="width:auto;font-size:14px;padding-inline:18px" class="active" id="three">Maqueta 3D</button><button style="width:auto;font-size:14px;padding-inline:18px" id="two">Plano</button></div><div class="tools" id="controls"><button id="out" aria-label="Alejar">−</button><button id="in" aria-label="Acercar">+</button><button id="reset" aria-label="Restablecer vista">↺</button></div></nav>
+<div id="stage"><img id="still" hidden src="/LMDA.io/tour/texture-9314a31b201104.jpeg" alt="Vista en perspectiva de la maqueta"><canvas aria-label="Vista interactiva del estudio. Gira con las flechas." tabindex="0"></canvas><img id="map" alt="Planta amoblada y medidas del colchón" hidden src="/LMDA.io/tour/texture-072d458d0cc43b.png"></div>
+<div id="spots"><button id="all">General</button><button id="bed">Cama</button><button id="kit">Cocina</button><button id="desk">Escritorio</button><button id="bath">Baño</button></div><p id="tip">Elige una zona para ver su foto. Arrastra la maqueta para girarla.</p></section>
+<section><div class="row" style="margin:0 0 8px;min-height:40px"><small id="count"></small><div class="tools"><button id="prev" class="arrow" aria-label="Foto anterior">‹</button><button id="next" class="arrow" aria-label="Siguiente foto">›</button></div></div>
+<img id="photo" alt=""><div id="strip"></div><div aria-live="polite"><small>Fotografías del estudio</small><h2 id="title"></h2><p id="caption"></p></div></section></div>
+<div class="bottom"><span>Distribución orientativa. La separación entre la base de la cama y la cocina está pendiente de medición.</span><span>Ancho confirmado del colchón · 1,40 m</span></div></main>
+<script>
+const $=id=>document.getElementById(id),pics=["/LMDA.io/tour/texture-3c3217875aff92.jpeg","/LMDA.io/tour/texture-2f9da5d79b9e71.jpeg","/LMDA.io/tour/texture-bd10a3d5038e7f.jpeg","/LMDA.io/tour/texture-39c6fe8b78082d.jpeg","/LMDA.io/tour/texture-08e11f5048a5fe.jpeg","/LMDA.io/tour/texture-d9287af64b3a13.jpeg"],items=[
+["Vista general","El tapete verde marca el paso entre la base redonda de la cama y el mesón de la cocina."],
+["Cocina","El lavaplatos está junto a la entrada. La nevera queda debajo de la estufa de dos puestos."],
+["Espacio de trabajo","El escritorio está frente a los pies de la cama. A su izquierda se ve el clóset, junto al acceso al baño."],
+["Baño","El lavamanos y el sanitario preceden a la ducha con cortina blanca y grifería negra."],
+["Cama doble","El colchón de 1,40 m de ancho descansa sobre una base circular de madera."],
+["Vista hacia la entrada","Desde el escritorio se ven la puerta de acceso y la cocina, a la derecha de la cama en esta foto."]]
+let current=0,selectPhoto=()=>{}
+function photo(i){
+ current=(i+items.length)%items.length;let j=current;selectPhoto(j)
+ $('photo').src=pics[j];$('photo').alt=items[j][0];$('title').textContent=items[j][0];$('caption').textContent=items[j][1]
+ $('count').textContent='Foto 0'+(j+1)+' / 06'
+ Array.from($('strip').children).forEach((b,k)=>{b.classList.toggle('active',k===j);b.setAttribute('aria-pressed',k===j)})
+}
+pics.forEach((p,i)=>{let b=document.createElement('button'),img=new Image();img.src=p;img.alt=items[i][0];b.append(img);b.onclick=()=>photo(i);$('strip').append(b)})
+$('prev').onclick=()=>photo(current-1);$('next').onclick=()=>photo(current+1);photo(0)
+const canvas=document.querySelector('canvas')
+let refresh=()=>{},fallback=false
+function mode(flat){
+ $('two').classList.toggle('active',flat);$('three').classList.toggle('active',!flat)
+ canvas.hidden=flat||fallback;$('still').hidden=flat||!fallback;$('map').hidden=!flat;$('controls').hidden=flat||fallback;$('spots').hidden=flat||fallback
+ $('tip').textContent=flat?'El croquis y las fotos sirven de referencia para la distribución.':'Elige una zona para ver su foto. Arrastra la maqueta para girarla.'
+ if(!flat&&fallback)$('tip').textContent='Vista fija. Para girar el modelo se necesita un navegador con WebGL 2.';if(!flat&&!fallback)refresh()
+}
+$('two').onclick=()=>mode(true);$('three').onclick=()=>mode(false)
+async function build(){
+ const gl=canvas.getContext("webgl2",{alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false})
+ if(!gl)throw Error("Sin WebGL")
+ const asset=await fetch('/LMDA.io/tour/maqueta37.bin');if(!asset.ok)throw Error('Model unavailable');const bin=new Uint8Array(await asset.arrayBuffer());
+ const buf=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()
+ const [n,t]=new Uint32Array(buf,0,2)
+ function prog(v,f){
+  let p=gl.createProgram()
+  for(let [type,src] of [[gl.VERTEX_SHADER,v],[gl.FRAGMENT_SHADER,f]]){
+   const s=gl.createShader(type);gl.shaderSource(s,"#version 300 es\nprecision highp float;\n"+src);gl.compileShader(s)
+   if(!gl.getShaderParameter(s,gl.COMPILE_STATUS))throw Error(gl.getShaderInfoLog(s))
+   gl.attachShader(p,s)
+  }
+  gl.linkProgram(p);if(!gl.getProgramParameter(p,gl.LINK_STATUS))throw Error(gl.getProgramInfoLog(p))
+  return p
+ }
+ const model=prog(`
+ layout(location=0) in vec3 pos; layout(location=1) in vec3 normal; layout(location=2) in vec4 color;
+ uniform vec2 scale;uniform mat3 view;uniform vec3 focus;out vec3 col,norm,camnormal;
+ void main(){
+ vec3 p=view*(pos-focus);gl_Position=vec4(p.xy*scale,-p.z/6.,1.);
+ col=color.rgb;norm=normal;camnormal=view*normal;}`,
+ `in vec3 col,norm,camnormal;layout(location=0) out vec4 baseColor;layout(location=1)out vec4 normals;
+ void main(){
+ vec3 n=normalize(norm);
+ float diff=clamp(dot(n,normalize(vec3(-.53,.85,.35))),0.,1.);
+ float ao=.71+.27*diff+.08*n.y;
+ baseColor=vec4(clamp(col*ao*vec3(1.035,1.008,.98),0.,1.),1.);
+ normals=vec4(normalize(camnormal)*.5+.5,1.);
+ }`)
+ const post=prog(`out vec2 uv;void main(){uv=vec2((gl_VertexID<<1)&2,gl_VertexID&2);gl_Position=vec4(uv*2.-1.,0.,1.);}`,
+ `in vec2 uv; uniform highp sampler2D src; uniform highp sampler2D nm;uniform highp sampler2D depth;uniform vec2 sc;out vec4 px;
+ void main(){
+ vec4 base=texture(src,uv);if(base.a<.1){px=vec4(0.);return;}
+ vec3 normal=normalize(texture(nm,uv).xyz*2.-1.);
+ float z=texture(depth,uv).x;float a=0.;
+ for(int i=0;i<22;i++){
+ float f=float(i);float r=(.009+.17*pow(f/22.,1.72));float theta=f*2.39996;
+ vec2 d=r*vec2(cos(theta),sin(theta));float z1=texture(depth,uv+d*sc*.5).x;
+ vec3 v=vec3(d,12.*(z-z1));float l=length(v);
+ a+=max(0.,dot(normal,v)/(l+.001)-.025)*max(0.,1.-l/.29);
+ }
+ px=vec4(base.rgb*(1.-min(.5,a*.092)),1.);}`)
+ const va=gl.createVertexArray()
+ gl.bindVertexArray(va);gl.bindBuffer(gl.ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ARRAY_BUFFER,new Uint8Array(buf,8,28*n),gl.STATIC_DRAW)
+ for(let [i,k,typ,norm,offset]of [[0,3,gl.FLOAT,false,0],[1,3,gl.FLOAT,false,12],[2,4,gl.UNSIGNED_BYTE,true,24]]){
+ gl.enableVertexAttribArray(i);gl.vertexAttribPointer(i,k,typ,norm,28,offset)
+ }
+ gl.bindBuffer(gl.ELEMENT_ARRAY_BUFFER,gl.createBuffer());gl.bufferData(gl.ELEMENT_ARRAY_BUFFER,new Uint32Array(buf,8+28*n),gl.STATIC_DRAW)
+ let fbo=gl.createFramebuffer(),texs=[0,1,2].map(()=>gl.createTexture())
+ function size(w,h){
+ canvas.dataset.ready="1";canvas.width=w;canvas.height=h;gl.viewport(0,0,w,h);gl.bindFramebuffer(gl.FRAMEBUFFER,fbo)
+ for(let i=0;i<3;i++){
+ let d=i===2;gl.bindTexture(gl.TEXTURE_2D,texs[i])
+ gl.texImage2D(gl.TEXTURE_2D,0,d?gl.DEPTH_COMPONENT24:gl.RGBA8,w,h,0,d?gl.DEPTH_COMPONENT:gl.RGBA,d?gl.UNSIGNED_INT:gl.UNSIGNED_BYTE,null)
+ for(let k of [gl.TEXTURE_MIN_FILTER,gl.TEXTURE_MAG_FILTER])gl.texParameteri(gl.TEXTURE_2D,k,gl.NEAREST)
+ for(let k of [gl.TEXTURE_WRAP_S,gl.TEXTURE_WRAP_T])gl.texParameteri(gl.TEXTURE_2D,k,gl.CLAMP_TO_EDGE)
+ gl.framebufferTexture2D(gl.FRAMEBUFFER,d?gl.DEPTH_ATTACHMENT:gl.COLOR_ATTACHMENT0+i,gl.TEXTURE_2D,texs[i],0)
+ }
+ gl.drawBuffers([gl.COLOR_ATTACHMENT0,gl.COLOR_ATTACHMENT1])
+ if(gl.checkFramebufferStatus(gl.FRAMEBUFFER)!==gl.FRAMEBUFFER_COMPLETE)throw Error('Framebuffer')
+ }
+ let az=-.52,pitch=.98,zoom=1,raf=0,drag=null,cx=0,cy=.64,cz=0
+ const loc=(p,n)=>gl.getUniformLocation(p,n)
+ function draw(){
+ raf=0;if(canvas.hidden)return
+ let factor=Math.min(2,1480/Math.max(canvas.clientWidth,canvas.clientHeight))
+ let w=Math.round(canvas.clientWidth*factor),h=Math.round(canvas.clientHeight*factor)
+ if(!w||!h)return
+ if(canvas.width!==w||canvas.height!==h||!canvas.dataset.ready)size(w,h)
+ let c=Math.cos(az),s=Math.sin(az),cp=Math.cos(pitch),sp=Math.sin(pitch)
+ let W=Math.abs(c)*2.20+Math.abs(s)*2.93,H=sp*(Math.abs(s)*2.20+Math.abs(c)*2.93)+cp*1.26
+ let ss=.93*zoom/Math.max(H,W*h/w)
+ let sx=ss*h/w,sy=ss
+ gl.bindFramebuffer(gl.FRAMEBUFFER,fbo);gl.enable(gl.DEPTH_TEST);gl.clearColor(0,0,0,0)
+ gl.clear(gl.COLOR_BUFFER_BIT|gl.DEPTH_BUFFER_BIT);gl.bindVertexArray(va);gl.useProgram(model)
+ gl.uniform3f(loc(model,'focus'),cx,cy,cz);gl.uniformMatrix3fv(loc(model,'view'),false,[c,-s*sp,s*cp,0,cp,sp,-s,-c*sp,c*cp]);gl.uniform2f(loc(model,'scale'),sx,sy)
+ gl.drawElements(gl.TRIANGLES,3*t,gl.UNSIGNED_INT,0)
+ gl.bindVertexArray(null);gl.bindFramebuffer(gl.FRAMEBUFFER,null);gl.disable(gl.DEPTH_TEST)
+ gl.clear(gl.COLOR_BUFFER_BIT);gl.useProgram(post)
+ for(let i=0;i<3;i++){gl.activeTexture(gl.TEXTURE0+i);gl.bindTexture(gl.TEXTURE_2D,texs[i]);gl.uniform1i(loc(post,['src','nm','depth'][i]),i)}
+ gl.uniform2f(loc(post,'sc'),sx,sy);gl.drawArrays(gl.TRIANGLES,0,3)
+ }
+ refresh=()=>{if(!raf)raf=requestAnimationFrame(draw)}
+ function change(x=0,y=0,f=1){az+=x;pitch=Math.min(Math.PI/2,Math.max(.2,pitch+y));zoom=Math.min(2.7,Math.max(.62,zoom*f));refresh()}
+ canvas.onpointerdown=e=>{canvas.setPointerCapture(e.pointerId);drag=[e.clientX,e.clientY]}
+ canvas.onpointermove=e=>{if(!drag)return;change((drag[0]-e.clientX)*.009,(e.clientY-drag[1])*.008);drag=[e.clientX,e.clientY]}
+ canvas.onpointerup=canvas.onlostpointercapture=canvas.onpointercancel=()=>{drag=null}
+ 
+ const spots=[
+  ['all',-.52,.98,1,0,.64,0],
+  ['bed',.12,1.36,1.67,.16,.54,1.34],
+  ['kit',.69,1.12,1.68,-.91,.61,1.19],
+  ['desk',-.57,1.03,1.66,.57,.60,-.73],
+  ['bath',0,1.31,1.91,.37,.70,-1.9]]
+ const ids=[0,2,3,4,1,0]
+ selectPhoto=j=>{
+   if(fallback)return
+   let row=spots[ids[j]]
+   ;[,az,pitch,zoom,cx,cy,cz]=row
+   spots.forEach(z=>{let flag=z===row;$(z[0]).classList.toggle('active',flag);$(z[0]).setAttribute('aria-pressed',flag)})
+   refresh()
+ }
+ spots.forEach((z,i)=>$(z[0]).onclick=()=>photo(ids.indexOf(i)))
+ $('reset').onclick=()=>photo(0)
+ $('all').classList.toggle('active',true)
+ 
+ $('in').onclick=()=>change(0,0,1.16);$('out').onclick=()=>change(0,0,1/1.16)
+ canvas.onkeydown=e=>{const a={ArrowUp:[0,.10],ArrowDown:[0,-.10],ArrowRight:[.2],ArrowLeft:[-.2],'+':[0,0,1.12],'-':[0,0,.89]}[e.key];if(a){e.preventDefault();change(...a)}}
+ new ResizeObserver(refresh).observe($('stage'));draw()
+}
+build().catch(e=>{console.log(e.message);fallback=true;$('three').textContent='Maqueta';mode(false)})
+</script><script src="language.js"></script></body></html>

@@ -1,0 +1,58 @@
+.studio2wrap{width:min(89%,1440px);margin:auto;padding:clamp(52px,7vw,116px) 0}
+body[data-unit=studio-2] .unitpage{padding-bottom:48px}
+body[data-unit=studio-2] .unitgrid{margin-bottom:30px}
+.jump2,#atlas2 nav,.pins2{display:flex;flex-wrap:wrap;gap:8px}
+.jump2{justify-content:center}
+.jump2>*,#atlas2 nav button,.pins2 button{padding:13px 19px;border:1px solid #c2a06485;background:transparent;color:#f2ebdd;cursor:pointer;text-decoration:none;font:16px Jost,sans-serif}
+.jump2>*:hover,#atlas2 nav button[aria-pressed=true],#atlas2 nav button:hover{color:#100d09;background:#c2a064}
+#atlas2,.media2{display:grid;grid-template-columns:2fr 3fr;align-items:center;gap:6%;scroll-margin-top:94px}
+.studio2wrap h2{font:italic 400 clamp(43px,5.1vw,92px)/1 Gar,Georgia;letter-spacing:-.04em;margin:20px 0}
+.studio2wrap p{max-width:42ch;line-height:1.58;margin:20px 0}
+.board2{background:#f2ebdd;color:#211e19;position:relative}
+.board2 [hidden]{display:none!important}
+.board2 [data-panel]{display:block;width:100%;height:clamp(435px,70vh,770px);border:0;padding:0;cursor:zoom-in;background:none;color:inherit}
+.board2 img{display:block;object-fit:contain;width:100%;height:100%}
+.board2 span{position:absolute;top:13px;right:16px;font-size:26px}
+.board2 [data-panel="1"]{display:flex;align-items:center;flex-direction:column;cursor:default}
+#orbit2{display:block;width:100%;min-height:0;flex:1;cursor:grab;touch-action:none}
+.pins2{justify-content:center;gap:4px}
+.pins2 button{color:#211e19;font-size:14px;padding:10px}
+.board2 output{font:15px/1.35 Jost,sans-serif;padding:12px;text-align:center;min-height:68px}
+.media2{border-top:1px solid #c2a06455;padding-top:5vw;margin-top:6vw}
+.media2 video,#duo2{width:100%;aspect-ratio:16/9;object-fit:cover}
+#duo2{position:relative;--cut:50%;overflow:hidden;aspect-ratio:1.55}
+#duo2 img,#duo2 input{width:100%;height:100%;position:absolute;inset:0;object-fit:cover}
+#duo2 img+img{clip-path:inset(0 calc(100% - var(--cut)) 0 0)}
+#duo2 b{position:absolute;bottom:12px;left:12px;background:#181510bb;color:#fff;padding:6px 13px;font:15px Jost}
+#duo2 b+b{left:auto;right:12px}
+#duo2 input{opacity:0;cursor:ew-resize;margin:0}
+#duo2:focus-within{outline:2px solid #c2a064}
+#duo2 i{position:absolute;left:var(--cut);height:100%;border-left:2px solid white}
+#duo2 i:before{content:'↔';position:absolute;top:50%;transform:translate(-50%,-50%);background:#f2ebdd;color:#111;border-radius:50%;padding:9px}
+.studio2wrap>.morelink{display:inline-block;margin-top:32px;color:#c2a064}
+@media(max-width:820px){#atlas2,.media2{display:flex;flex-direction:column;align-items:stretch;gap:25px}.board2 [data-panel]{height:110vw;min-height:410px;max-height:610px}.media2{padding-top:42px;margin-top:45px}.jump2>*,#atlas2 nav button{padding:12px;font-size:15px}.pins2 button{padding:8px 6px}.studio2wrap .unitinfo{display:block}.jump2{justify-content:start}}
+body[data-unit=studio-2] .thumbs button{width:20%;aspect-ratio:1}
+body[data-unit=studio-2] .roomphoto{aspect-ratio:1.03}
+body[data-unit=studio-2] .roomphoto img{object-position:50% 51%}
+#duo2{aspect-ratio:1.12;max-height:75vh}
+#duo2 img:first-child{object-position:64% 50%}
+#duo2[data-kitchen] img:first-child{object-position:44% 50%}
+.compareBtns{justify-content:start}
+.compareBtns button[aria-pressed=true]{background:#c2a064;color:#0d0c0a}
+#ambientes{scroll-margin-top:80px}
+#ambientes .column h2{opacity:1!important;transform:none!important}
+#ambientes .detailshot img{object-position:center 48%}
+.studio-actions{display:flex;flex-wrap:wrap;align-items:center;gap:14px 22px;margin:12px 0 18px}
+.studio-actions .btn,.unitpage .studio-actions .btn{margin:0;min-height:50px}
+.studio-actions .sheet{display:inline-flex;align-items:center;gap:9px;color:#e4c58b;font:17px/1.35 Jost,sans-serif;min-height:46px;text-decoration:underline;text-underline-offset:5px}
+.studio-actions .sheet:hover{color:#fff}
+.studio-actions .sheet svg{width:20px;height:20px}
+@media(max-width:620px){.studio-actions{display:grid;gap:7px}.studio-actions>*{width:100%;justify-content:center}}
+.studio-actions .sheet{margin:0}.studio-actions .sheet:after{display:none}
+@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}
+#atlas2.board2{display:block;width:100%;background:#f9f6ee;overflow:hidden}
+#atlas2 #orbit2{height:0;flex:1 1 0;min-width:0}
+#atlas2 .pins2 button{font:16px Jost,sans-serif;padding:9px 16px;background:#f9f6ee;border-color:#a48657}
+#atlas2 .pins2 button[aria-pressed=true],#atlas2 .pins2 button:hover{color:#f2ebdd;background:#201b15}
+#atlas2 output{box-sizing:border-box;max-width:760px;font-size:16px}
+@media(max-width:540px){#atlas2 .pins2 button{font-size:14px;padding:9px 6px}#atlas2 output{min-height:100px;font-size:15px}}

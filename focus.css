@@ -1,0 +1,10 @@
+.zoomBar,.zonePhoto,.zoneLight button{position:absolute;top:12px;right:12px;box-shadow:0 3px 16px #2e1f081a}
+.zoomBar{display:flex;flex-direction:column}
+.zoomBar button,.zoneLight button,.zonePhoto{border:1px solid #b0925a;background:#fffaf0;color:#241d12;font:24px/1 Jost,sans-serif;width:44px;height:44px;padding:0}
+.zoomBar button:hover,.zoneLight button:hover{background:#241d12;color:white}
+.zonePhoto{left:12px;right:auto;padding:3px;width:clamp(86px,17%,178px);height:auto;aspect-ratio:1.42;cursor:zoom-in}
+#atlas2 .zonePhoto img{object-fit:cover}
+.zoneLight{max-width:96vw;max-height:96dvh;padding:0;border:none;background:transparent}
+.zoneLight::backdrop{background:#100d09ed}
+.zoneLight img{display:block;max-width:94vw;max-height:92dvh}
+@media(max-height:460px){.zoomBar{flex-direction:row}.zonePhoto{width:78px}}

@@ -1,0 +1,127 @@
+<!doctype html><html lang="es"><head><meta name="robots" content="noindex,follow"><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<title>Studio 1 · La Magia del Atardecer</title>
+<style>
+@font-face{font-family:J;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}
+@font-face{font-family:G;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular_Italic.woff)}
+*{box-sizing:border-box}body{margin:0;color:#fffaed;background:#191713;font:15px J,sans-serif;overflow:hidden;user-select:none;-webkit-user-select:none}button{background:none;color:inherit;font:inherit;cursor:pointer;padding:0;border:0;min-width:44px;min-height:44px;touch-action:manipulation}button:focus-visible{outline:2px solid #fff;outline-offset:3px}
+[hidden]{display:none!important}#space,#shade,video,#cinema{position:absolute;inset:0;width:100%;height:100%}#space{overflow:hidden;cursor:grab;touch-action:none;background:#27231f}#space:active{cursor:grabbing}#shade{background:linear-gradient(#140d0877,transparent 22%,transparent 67%,#120d08b5);pointer-events:none}
+.view{position:absolute;inset:0;transform-origin:0 0;will-change:transform}body:has(.portrait) #space:before{content:"";position:absolute;inset:0;backdrop-filter:blur(32px)}.view img{display:block;width:100%;height:100%;pointer-events:none}
+#name{position:absolute;left:4vw;top:5%;font:clamp(30px,3.3vw,60px)/1 G,Georgia;pointer-events:none;text-shadow:0 1px 12px #0007}#count{font:12px J;letter-spacing:.2em;display:block;margin-bottom:7px}
+#tools{position:absolute;top:5%;right:4vw;display:flex;gap:8px}#tools button,#end,#zoom{display:flex;justify-content:center;align-items:center;gap:10px;background:#1817108c;backdrop-filter:blur(12px);border-radius:50px;border:1px solid #fffcdf66;padding-inline:18px}#zoom{padding:0;gap:0}#tools #zoom button{background:none;backdrop-filter:none;border:0;padding-inline:8px;font-size:21px}#tools button:hover,#end:hover{background:#16140ec0}
+.pin{position:absolute;translate:-50% -50%;z-index:1;border:1px solid #fff9;border-radius:50%;width:44px;height:44px;background:#2e271f57;backdrop-filter:blur(7px);box-shadow:0 0 0 7px #fff2,0 3px 22px #140d0536;transition:.3s}svg{display:block;width:21px;height:21px;fill:none;stroke:currentColor;stroke-width:1.35;stroke-linecap:round;stroke-linejoin:round;margin:auto}.pin span{position:absolute;left:50%;bottom:calc(100% + 12px);transform:translate(-50%,5px);background:#191a13cb;white-space:nowrap;padding:5px 11px;opacity:0;transition:.25s;pointer-events:none;font-size:14px;color:white}
+.pin:is(:hover,:focus-visible){background:#fff9eb;color:#362c21;box-shadow:0 0 0 10px #fff4}.pin:is(:hover,:focus-visible) span{transform:translate(-50%,0);opacity:1}
+#foot{position:absolute;bottom:4.7%;width:100%;display:grid;place-content:center;justify-items:center;pointer-events:none}
+#guide{margin-bottom:18px;text-shadow:0 1px 6px #0009;font-size:15px;transition:opacity .5s}
+#nav{background:#191612a8;border:1px solid #fffae842;backdrop-filter:blur(15px);border-radius:40px;padding:4px 7px;display:flex;align-items:center;gap:3px;pointer-events:auto}#zones{display:flex;gap:6px}
+#zones button{padding:0 17px;border-radius:28px;font-size:15px;white-space:nowrap;transition:.3s}#zones button:hover{background:#fff2}#zones [aria-pressed=true]{background:#fff7e7!important;color:#2f231c}#back svg{transform:rotate(-90deg)}#next svg{transform:rotate(90deg)}
+#cinema{z-index:3;background:#13120f}video{object-fit:contain;user-select:auto;touch-action:auto}#end{position:absolute;top:5%;right:4vw}
+#notice{position:absolute;top:45%;text-align:center;left:50%;transform:translateX(-50%);background:#171511c7;padding:1em}
+@media(max-width:820px){#zones button{font-size:14px;padding:0 10px}#zones{gap:2px}#tools{right:3.3vw}#name{top:4%;font-size:32px}#tools{top:4%}#tools button{padding-inline:11px}#tools #zoom button{min-width:38px}#guide{font-size:14px}#nav{max-width:95vw;overflow:hidden}#zones{overflow:auto;scrollbar-width:none}#foot{bottom:3.5%}}
+@media(max-width:580px){#tools{top:3.5%}#tools #zoom{display:none}#count{font-size:11px}#guide{font-size:13px;margin-bottom:14px}#zones button{min-height:39px;font-size:13px}#nav{padding:1px;gap:0}#name{font-size:29px;max-width:62vw}}
+@media(max-height:420px){#guide,#count{display:none}#name{font-size:30px}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important}}
+</style><style id="dorada">:root{--glaze:#1a1814c7;--ivory:#F2EBDD;--deep:#0D0C0A}body{background:#0D0C0A}#loading,#movie{background:#0D0C0A}header button,footer button,#zones button,#dest button,#nav,#tools button,#zoom{border-radius:2px}#dest button[aria-pressed=true],footer button[aria-pressed=true],#zones [aria-pressed=true],.primary{background:#C2A064!important;color:#0D0C0A!important;border-color:#C2A064}#nav,footer button,#tools button{border-color:#C2A06490}button:focus-visible{outline:2px solid #C2A064;outline-offset:2px}</style></head><body>
+<div id="space"></div><div id="shade"></div>
+<div id="name" aria-live="polite"><span id="count"></span><span id="title"></span></div>
+<div id="tools"><div id="zoom"><button id="out">−</button><button id="in">+</button></div><button id="watch"><svg viewBox="0 0 24 24"><path d="M6 4L19 12 6 20Z"/></svg><span id="film"></span></button></div>
+<div id="foot"><div id="guide"></div><div id="nav"><button id="back"></button><div id="zones"></div><button id="next"></button></div></div>
+<div id="cinema" hidden><video playsinline controls preload="none" muted src="visita.mp4"></video><button id="end"></button></div>
+<div id="notice" hidden></div>
+<script>
+const $=s=>document.getElementById(s),en=location.search.includes('lang=en'),L=(a,b)=>en?b:a;
+document.documentElement.lang=en?'en':'es';
+const tips=L('Arrastra para mirar · Toca las flechas para avanzar','Drag to look around · Tap an arrow to move');
+const arrow='<svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 13l7-7 7 7M5 19l7-7 7 7"/></svg>';
+// Cada ancla se expresa en coordenadas de la fotografía original.
+const views=[
+ ['studio',L('Vista general','Studio overview'),L('General','Overview'),.592,.51,[[.325,.674,5],[.764,.565,1],[.594,.69,2]]],
+ ['paso',L('Junto a la cama','By the bed'),L('Cama','Bed'),.602,.55,[[.63,.486,7],[.873,.658,3],[.242,.558,0]]],
+ ['puerta',L('Vista hacia la puerta','Facing the door'),L('Puerta','Door'),.559,.52,[[.371,.544,1],[.54,.452,3],[.684,.464,0]]],
+ ['meson',L('La cocina','The kitchen'),L('Cocina','Kitchen'),.48,.531,[[.213,.614,4],[.762,.692,2]]],
+ ['volver',L('Desde la cocina','From the kitchen'),L('Girar','Turn around'),.494,.541,[[.31,.51,5],[.724,.616,1],[.157,.49,3]]],
+ ['work',L('El escritorio','The desk'),L('Escritorio','Desk'),.45,.52,[[.207,.553,6],[.716,.479,0],[.815,.744,1]]],
+ ['ducha',L('El baño','The bathroom'),L('Baño','Bath'),.504,.514,[[.47,.739,5]]],
+ ['cama',L('El cabecero','The headboard'),L('Detalle','Detail'),.484,.51,[[.805,.488,3],[.281,.612,4]]]
+];
+const steps=[0,1,7,3,4,2,5,6],zones=[0,1,3,5,6],buttons=[];
+const limit=(v,a,b)=>Math.max(a,Math.min(v,b)),space=$('space'),video=document.querySelector('video');
+const motion=!matchMedia('(prefers-reduced-motion:reduce)').matches;
+let current=0,version=0,view,gesture,zoom=1,base=1,cx=.5,cy=.5,w,h,pointers=new Map(),layer,anim,rest;
+$('film').textContent=L('Ver video','Play film');$('end').textContent=L('Volver a la visita','Return to tour');
+$('guide').textContent=tips;
+for(const [id,name] of [['in',L('Acercar','Zoom in')],['out',L('Alejar','Zoom out')],['back',L('Anterior','Back')],['next',L('Siguiente','Next')]])$(id).setAttribute('aria-label',name);
+$('back').innerHTML=$('next').innerHTML=arrow;
+function update(){
+ if(!view)return;
+ const W=innerWidth,H=innerHeight;
+ base=current===6&&W/H>1?H/h:Math.max(W/w,H/h)*1.072;
+ const wide=w*base*zoom,high=h*base*zoom;
+ cx=wide<W?.5:limit(cx,W/2/wide,1-W/2/wide);cy=high<H?.5:limit(cy,H/2/high,1-H/2/high);
+ const x=W/2-cx*wide,y=H/2-cy*high;
+ view.style.cssText='width:'+wide+'px;height:'+high+'px;transform:translate3d('+x+'px,'+y+'px,0)';
+ for(const p of view.querySelectorAll('.pin')){
+   let a=+p.dataset.x*wide+x,b=+p.dataset.y*high+y;
+   p.hidden=a<23||a>W-23||b<75||b>H-90;
+ }
+}
+const ease='cubic-bezier(.21,.66,.24,1)';
+async function enter(n,origin){
+ if(n===current&&view&&!origin){zoom=1;cx=views[n][3];cy=views[n][4];update();return}
+ const [key,name,zone,x,y,pins]=views[n],v=++version,im=new Image(),next=document.createElement('div');
+ im.src='/LMDA.io/img/'+key+'.webp';im.alt=name;im.draggable=false;next.className=n===6?'view portrait':'view';next.append(im);
+ $('notice').hidden=true;clearTimeout(rest);
+ rest=setTimeout(()=>{$('notice').textContent=L('Abriendo la vista…','Loading view…');$('notice').hidden=false},420);
+ try{await im.decode()}catch(e){if(v===version){clearTimeout(rest);$('notice').textContent=L('Elige otra vista','Choose another view');$('notice').hidden=false}return}
+ if(v!==version)return;
+ clearTimeout(rest);$('notice').hidden=true;
+ const old=view;
+ if(old)old.inert=true;
+ space.style.background=n===6?'linear-gradient(#18130ca8,#18130ca8),url(/LMDA.io/img/ducha.webp) center / cover':'#231f18';space.append(next);view=next;w=im.naturalWidth;h=im.naturalHeight;zoom=1;cx=x;cy=y;current=n;
+ for(const [u,b,id] of pins){
+  let pin=document.createElement('button');pin.className='pin';pin.dataset.x=u;pin.dataset.y=b;
+  pin.style.cssText='left:'+u*100+'%;top:'+b*100+'%';
+  pin.setAttribute('aria-label',views[id][1]);pin.innerHTML=arrow+'<span>'+views[id][1]+'</span>';
+  pin.onclick=e=>{e.stopPropagation();enter(id,pin.getBoundingClientRect())};view.append(pin);
+ }
+ update();
+ if(old&&motion){
+  const r=origin?((origin.x+22)+'px '+(origin.y+22)+'px'):'50% 50%';
+  old.animate([{scale:'1',transformOrigin:r},{scale:'1.09',transformOrigin:r}],{duration:640,easing:ease}).onfinish=()=>old.remove();
+  next.animate([{opacity:0,scale:'.993'},{opacity:1,scale:'1'}],{duration:550,easing:ease});
+ }else old?.remove();
+ $('title').textContent=name;$('count').textContent='0'+(steps.indexOf(n)+1)+'   /   08';
+ buttons.forEach((b,i)=>b.setAttribute('aria-pressed',String(zones[i]===[0,1,0,3,3,5,6,1][n])));
+ const hot=buttons.find(b=>b.getAttribute('aria-pressed')==='true');
+ $('zones').scrollTo({left:hot.offsetLeft-$('zones').offsetLeft-8,behavior:motion?'smooth':'instant'});
+ if(n!==0)setTimeout(()=>{$('guide').style.opacity='0'},2400);
+ if(!navigator.connection?.saveData){const prefetch=new Image();prefetch.src='/LMDA.io/img/'+views[steps[(steps.indexOf(n)+1)%8]][0]+'.webp'}
+}
+function move(d){enter(steps[(steps.indexOf(current)+d+8)%8])}
+zones.forEach(n=>{let b=document.createElement('button');b.textContent=views[n][2];b.onclick=()=>enter(n);$('zones').append(b);buttons.push(b)});
+$('next').onclick=()=>move(1);$('back').onclick=()=>move(-1);
+function change(z,x=innerWidth/2,y=innerHeight/2){
+ if(!view)return;
+ const next=limit(z,1,2.5),factor=1/zoom-1/next;
+ cx+=(x-innerWidth/2)*factor/(w*base);cy+=(y-innerHeight/2)*factor/(h*base);zoom=next;update();
+}
+$('in').onclick=()=>change(zoom+.24);$('out').onclick=()=>change(zoom-.24);
+space.onwheel=e=>{e.preventDefault();change(zoom*Math.exp(-e.deltaY*.0014),e.clientX,e.clientY)};
+space.ondblclick=e=>{if(!e.target.closest('button'))change(zoom>1.1?1:1.65,e.clientX,e.clientY)};
+function point(){const [a,b]=[...pointers.values()];return b?[(a[0]+b[0])/2,(a[1]+b[1])/2,Math.hypot(a[0]-b[0],a[1]-b[1])]:a}
+function reset(){gesture=pointers.size?{p:point(),cx,cy,z:zoom}:null}
+space.onpointerdown=e=>{if(e.target.closest('button')||!view)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);space.setPointerCapture(e.pointerId);reset()};
+space.onpointermove=e=>{if(!pointers.has(e.pointerId)||!gesture)return;pointers.set(e.pointerId,[e.clientX,e.clientY]);const [x,y,d]=point(),{p,z}=gesture;zoom=d&&p[2]?limit(z*d/p[2],1,2.5):z;cx=gesture.cx-(x-p[0])/(base*zoom*w);cy=gesture.cy-(y-p[1])/(base*zoom*h);update()};
+space.onpointercancel=space.onlostpointercapture=space.onpointerup=e=>{pointers.delete(e.pointerId);reset()};
+addEventListener('resize',update);
+$('watch').onclick=()=>{$('cinema').hidden=false;video.play().catch(()=>{});$('end').focus()};
+$('end').onclick=()=>{video.pause();$('cinema').hidden=true;$('watch').focus()};
+window.onkeydown=e=>{
+ if(!$('cinema').hidden){if(e.key==='Escape')$('end').click();return}
+ const k=e.key.toLowerCase();
+ if(['w','arrowup'].includes(k))move(1);else if(['s','arrowdown'].includes(k))move(-1);
+ else if(['a','arrowleft'].includes(k)){cx-=.067;update()}else if(['d','arrowright'].includes(k)){cx+=.067;update()}
+ else if(k==='+'||k==='=')change(zoom+.19);else if(k==='-')change(zoom-.19);else if(/^[1-8]$/.test(k))enter(steps[+k-1]);else return;e.preventDefault();
+};
+enter(zones[Math.max(0,Math.min(4,Math.trunc(+new URLSearchParams(location.search).get('zone')||0)))]);
+</script></body></html>
