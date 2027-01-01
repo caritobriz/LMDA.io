@@ -17,7 +17,7 @@ if(end&&'IntersectionObserver' in window&&!matchMedia('(prefers-reduced-motion:r
   if(!entries.some(e=>e.isIntersecting))return
   obs.disconnect()
   try{
-   for(const path of ['react.production.min','react-dom.production.min','fade'])await new Promise((resolve,reject)=>{let a=document.createElement('script');a.src='/LMDA.io/lib/'+path+'.js';a.onload=resolve;a.onerror=reject;document.head.append(a)})
+   for(const path of ['react.production.min','react-dom.production.min','fade'])await new Promise((resolve,reject)=>{let a=document.createElement('script');a.src='/lib/'+path+'.js';a.onload=resolve;a.onerror=reject;document.head.append(a)})
    if(end.getBoundingClientRect().top>innerHeight&&window.FadeContent)ReactDOM.createRoot(end).render(React.createElement(FadeContent,{duration:1.18,threshold:.15,effect:'fade',blur:5},React.createElement('div',{dangerouslySetInnerHTML:{__html:end.innerHTML}})))
   }catch{}
  },{rootMargin:'1200px'});obs.observe(end)
@@ -47,7 +47,7 @@ function enable(){
 function choose(){
  if($('#analytics37'))return
  const box=document.createElement('aside');box.id='analytics37';box.setAttribute('aria-label',t('Privacidad','Privacy'))
- box.innerHTML='<span>'+t('¿Permites medir visitas y clics con Google Analytics? ','Allow Google Analytics to measure visits and clicks? ')+'<a href="'+t('/LMDA.io/privacidad/','/LMDA.io/en/privacy/')+'">'+t('Privacidad','Privacy')+'</a></span>'
+ box.innerHTML='<span>'+t('¿Permites medir visitas y clics con Google Analytics? ','Allow Google Analytics to measure visits and clicks? ')+'<a href="'+t('/privacidad/','/en/privacy/')+'">'+t('Privacidad','Privacy')+'</a></span>'
  for(const choice of ['no','yes']){
  const b=document.createElement('button');b.textContent=choice==='yes'?t('Aceptar','Accept'):t('Rechazar','Decline')
  b.onclick=()=>{consent=choice;try{localStorage.setItem(key,choice)}catch{}box.remove()

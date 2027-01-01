@@ -7,7 +7,7 @@
  ['apartamento-3',48363,t('Apartamento 3','Apartment 3'),7,'media31/tres-habitacion-560.webp',t('Cama doble, camarote y colchón bajo solicitud','Double bed, bunk bed and extra mattress on request'),t('Hamaca interior y salida a la terraza compartida','Indoor hammock and access to the shared terrace')],
  ['studio-3-1',48365,'Studio 3.1',2,'espacios/studio31.jpg',t('Cama doble','Double bed'),t('Ventanal frente a la bahía','Window overlooking the bay')],
  ['campesina',48362,'Campesina',4,'media31/cab-c03-560.webp',t('Dos camas dobles','Two double beds'),t('Balcón privado y vista parcial al mar','Private balcony and partial sea view')]
- ].map(([slug,id,name,max,img,beds,view])=>({slug,id,name,max,img,beds,view,url:(en?'/LMDA.io/en/':'/LMDA.io/')+slug+'/',book:base+'/room/'+id}));
+ ].map(([slug,id,name,max,img,beds,view])=>({slug,id,name,max,img,beds,view,url:(en?'/en/':'/')+slug+'/',book:base+'/room/'+id}));
  const current=units.find(u=>u.slug===document.body.dataset.unit);
  const unit=id=>units.find(u=>u.id===Number(id));
  const key='magia-trip-v1';
@@ -48,7 +48,7 @@
  <div class="tr-choice"><label>${t('Tamaño del grupo','Party size')} <select class="tr-guests">${options}</select></label><label><input type="checkbox" class="tr-kitchen"> ${t('Cocina privada','Private kitchen')}</label><output aria-live="polite"></output></div>
  <p class="tr-foot">${t('Tarifas de referencia por noche. Elige fechas y ocupación en LobbyPMS para ver disponibilidad, total y condiciones de pago y cancelación.','Indicative nightly rates. Choose dates and occupancy in LobbyPMS for availability, the total and payment and cancellation terms.')}</p>
  <div class="tr-list">${units.map((u,i)=>`<article>
- <a class="tr-photo" href="${u.url}"><img loading="lazy" src="/LMDA.io/${u.img}" width="112" height="82" alt=""><span>${u.name}<small>${t('Máximo ','Maximum ')}${guests(u.max)}</small><small>${t('Ver ficha','Details')} ↗</small></span></a>
+ <a class="tr-photo" href="${u.url}"><img loading="lazy" src="/${u.img}" width="112" height="82" alt=""><span>${u.name}<small>${t('Máximo ','Maximum ')}${guests(u.max)}</small><small>${t('Ver ficha','Details')} ↗</small></span></a>
  <div>${u.beds}<small>${u.view}</small></div>
  <div>${i===4?t('Nevera y cafetera, sin cocina','Fridge and coffee maker, no kitchen'):t('Cocina privada','Private kitchen')}<small>${i===4?t('Baño privado exterior, al cruzar las escaleras','Private bathroom outside, across the stairs'):t('Baño privado interior','Private indoor bathroom')}</small></div>
  <div class="tr-cost"></div>
@@ -135,12 +135,12 @@
  if(location.hash==='#comparar')compare()
  const float=document.querySelector('.float');
  if(float){
- const launcher=document.createElement('button');launcher.id='ask35';launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-label',t('Chatea con Magia','Chat with Magia'));launcher.innerHTML='<img src="/LMDA.io/img/sol.svg" alt="" width="24" height="24">Magia';float.prepend(launcher);
+ const launcher=document.createElement('button');launcher.id='ask35';launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-label',t('Chatea con Magia','Chat with Magia'));launcher.innerHTML='<img src="/img/sol.svg" alt="" width="24" height="24">Magia';float.prepend(launcher);
  let openChat;
  launcher.onclick=async()=>{
  launcher.disabled=true;
  try{
- openChat??=(await import('/LMDA.io/magia35.js')).start({units,current,price,en});
+ openChat??=(await import('/magia35.js')).start({units,current,price,en});
  launcher.disabled=false;openChat();fire('magia_open',current,trip.n)
  }catch{launcher.disabled=false;inquire(current?.id||0)}
  };

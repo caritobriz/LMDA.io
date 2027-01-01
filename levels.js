@@ -29,7 +29,7 @@ function choose(i){
 root.querySelectorAll('.lv-buttons button').forEach(b=>b.setAttribute('aria-pressed',+b.dataset.i===i));
 root.querySelectorAll('[data-floor]').forEach(g=>g.classList.toggle('lit',+g.dataset.floor===i));
 const [name,pic,copy,links]=rows[i];
-root.querySelector('#lv-detail').innerHTML='<div class="lv-photo">'+(pic?'<img alt="" src="'+(pic==='camp'?'/LMDA.io/cab/c03.webp':'/LMDA.io/espacios/media/'+pic+'-720.webp')+'">':'<span>◇</span>')+'</div><div class="sp-label">'+level+' 0'+i+(numbers[i]!==null?' · ' +numbers[i]+' '+steps:'')+'</div><h3>'+name+'</h3><p>'+copy+'</p>'+links.map(([label,path])=>'<a class="sp-link" href="'+(path.startsWith('#')?path:(en?'/LMDA.io/en/':'/LMDA.io/')+path+'/')+'">'+label+' ↗</a>').join('');
+root.querySelector('#lv-detail').innerHTML='<div class="lv-photo">'+(pic?'<img alt="" src="'+(pic==='camp'?'/cab/c03.webp':'/espacios/media/'+pic+'-720.webp')+'">':'<span>◇</span>')+'</div><div class="sp-label">'+level+' 0'+i+(numbers[i]!==null?' · ' +numbers[i]+' '+steps:'')+'</div><h3>'+name+'</h3><p>'+copy+'</p>'+links.map(([label,path])=>'<a class="sp-link" href="'+(path.startsWith('#')?path:(en?'/en/':'/')+path+'/')+'">'+label+' ↗</a>').join('');
 }
 root.querySelectorAll('.lv-buttons button').forEach(b=>b.onclick=()=>choose(+b.dataset.i));choose(4);
 })();
@@ -57,7 +57,7 @@ root.querySelectorAll('.lv-buttons button').forEach(b=>b.onclick=()=>choose(+b.d
   const note=host.querySelector('.hill-note');
   note.textContent=t('Preparando la vista…','Loading the view…');
   try{
-   pending??=import('/LMDA.io/hill.js?v=29').then(mod=>mod.mount(root,en));renderer=await pending;
+   pending??=import('/hill.js?v=29').then(mod=>mod.mount(root,en));renderer=await pending;
    if(m!==mode)return;renderer(m);
    note.textContent=t('Recreación aproximada basada en el recorrido por la propiedad.','Approximate reconstruction based on the property walkthrough.')
   }catch(e){console.error(e);show(0);intro.textContent=t('La vista 3D no se pudo cargar. Puedes explorar el corte.','3D could not load. Explore the cross section instead.')}

@@ -1,5 +1,5 @@
-@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff);font-display:swap}
-@font-face{font-family:Bodoni;src:url(/LMDA.io/fonts/BodoniModa_400Regular.woff);font-display:swap}
+@font-face{font-family:Jost;src:url(/fonts/Jost_400Regular.woff);font-display:swap}
+@font-face{font-family:Bodoni;src:url(/fonts/BodoniModa_400Regular.woff);font-display:swap}
 :root{--paper:#faf7ef;--ink:#312c25;--deep:#27271f;--warm:#6d472f;--copper:#8e613c;--rule:#d9cfc0;--edge:clamp(22px,4.5vw,105px)}
 body{font-family:Jost,DM,sans-serif}
 .btn,.filters button,#switch button,#language,#language a,.modelPic,.deck,.shot,.bayside .shot{border-radius:0}

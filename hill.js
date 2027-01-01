@@ -351,7 +351,7 @@ async function surfaceAtlas(){
  const refs={d06:[[1,3,142,31,86],[2,126,211,15,8]],a41:[[3,191,142,43,33]],b20:[[4,202,181,16,17],[5,191,30,48,11],[7,106,5,30,49],[8,107,199,41,29]]};
  await Promise.all(Object.entries(refs).map(async([key,parts])=>{
   try{
-   const img=new Image();img.src='/LMDA.io/espacios/media/'+key+'-720.webp';await img.decode();
+   const img=new Image();img.src='/espacios/media/'+key+'-720.webp';await img.decode();
    const c=document.createElement('canvas');c.width=c.height=64;
    const ctx=c.getContext('2d',{willReadFrequently:true});
    for(const [id,x,y,w,h] of parts){
@@ -591,7 +591,7 @@ export async function mount(root,en){
  const T=(s,e)=>en?e:s,buttons=[...root.querySelectorAll('.lv-buttons button')],host=root.querySelector('.hill'),canvas=host.querySelector('canvas'),bg=host.querySelector('.hill-bg'),get=id=>host.querySelector('[data-act="'+id+'"]'),status=host.querySelector('output');
  const textures=surfaceAtlas();let lighting;
  try{
-  const r=await fetch('/LMDA.io/ladera29.bin',{signal:AbortSignal.timeout(4000)});
+  const r=await fetch('/ladera29.bin',{signal:AbortSignal.timeout(4000)});
   if(r.ok)lighting=new Uint8Array(await new Response(r.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer())
  }catch{}
  const draw=renderEngine(canvas,build(lighting),await textures);

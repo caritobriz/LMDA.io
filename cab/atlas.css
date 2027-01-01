@@ -49,7 +49,7 @@ body[data-unit=studio-2] .roomphoto img{object-position:50% 51%}
 .studio-actions .sheet svg{width:20px;height:20px}
 @media(max-width:620px){.studio-actions{display:grid;gap:7px}.studio-actions>*{width:100%;justify-content:center}}
 .studio-actions .sheet{margin:0}.studio-actions .sheet:after{display:none}
-@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}
+@font-face{font-family:Jost;src:url(/fonts/Jost_400Regular.woff)}
 #atlas2.board2{display:block;width:100%;background:#f9f6ee;overflow:hidden}
 #atlas2 #orbit2{height:0;flex:1 1 0;min-width:0}
 #atlas2 .pins2 button{font:16px Jost,sans-serif;padding:9px 16px;background:#f9f6ee;border-color:#a48657}

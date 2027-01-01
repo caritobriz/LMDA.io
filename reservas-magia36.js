@@ -7,7 +7,7 @@
  ['apartamento-3',48363,t('Apartamento 3','Apartment 3'),7,'media31/tres-habitacion-560.webp',t('Cama doble, camarote y colchón bajo solicitud','Double bed, bunk bed and extra mattress on request'),t('Hamaca interior y salida a la terraza compartida','Indoor hammock and access to the shared terrace')],
  ['studio-3-1',48365,'Studio 3.1',2,'espacios/studio31.jpg',t('Cama doble','Double bed'),t('Ventanal frente a la bahía','Window overlooking the bay')],
  ['campesina',48362,'Campesina',4,'media31/cab-c03-560.webp',t('Dos camas dobles','Two double beds'),t('Balcón privado y vista parcial al mar','Private balcony and partial sea view')]
- ].map(([slug,id,name,max,img,beds,view])=>({slug,id,name,max,img,beds,view,url:(en?'/LMDA.io/en/':'/LMDA.io/')+slug+'/',book:base+'/room/'+id}));
+ ].map(([slug,id,name,max,img,beds,view])=>({slug,id,name,max,img,beds,view,url:(en?'/en/':'/')+slug+'/',book:base+'/room/'+id}));
  const current=units.find(u=>u.slug===document.body.dataset.unit);
  const unit=id=>units.find(u=>u.id===Number(id));
  const key='magia-trip-v1';
@@ -48,7 +48,7 @@
  <div class="tr-choice"><label>${t('Tamaño del grupo','Party size')} <select class="tr-guests">${options}</select></label><label><input type="checkbox" class="tr-kitchen"> ${t('Cocina privada','Private kitchen')}</label><output aria-live="polite"></output></div>
  <p class="tr-foot">${t('Tarifas de referencia por noche. Elige fechas y ocupación en LobbyPMS para ver disponibilidad, total y condiciones de pago y cancelación.','Indicative nightly rates. Choose dates and occupancy in LobbyPMS for availability, the total and payment and cancellation terms.')}</p>
  <div class="tr-list">${units.map((u,i)=>`<article>
- <a class="tr-photo" href="${u.url}"><img loading="lazy" src="/LMDA.io/${u.img}" width="112" height="82" alt=""><span>${u.name}<small>${t('Máximo ','Maximum ')}${guests(u.max)}</small><small>${t('Ver ficha','Details')} ↗</small></span></a>
+ <a class="tr-photo" href="${u.url}"><img loading="lazy" src="/${u.img}" width="112" height="82" alt=""><span>${u.name}<small>${t('Máximo ','Maximum ')}${guests(u.max)}</small><small>${t('Ver ficha','Details')} ↗</small></span></a>
  <div>${u.beds}<small>${u.view}</small></div>
  <div>${i===4?t('Nevera y cafetera, sin cocina','Fridge and coffee maker, no kitchen'):t('Cocina privada','Private kitchen')}<small>${i===4?t('Baño privado exterior, al cruzar las escaleras','Private bathroom outside, across the stairs'):t('Baño privado interior','Private indoor bathroom')}</small></div>
  <div class="tr-cost"></div>
@@ -135,7 +135,7 @@
  if(location.hash==='#comparar')compare()
  const float=document.querySelector('.float');
  if(float){
- const launcher=document.createElement('button');launcher.id='ask35';launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-label',t('Chatea con Magia','Chat with Magia'));launcher.innerHTML='<img src="/LMDA.io/img/sol.svg" alt="" width="24" height="24">Magia';float.prepend(launcher);
+ const launcher=document.createElement('button');launcher.id='ask35';launcher.setAttribute('aria-haspopup','dialog');launcher.setAttribute('aria-label',t('Chatea con Magia','Chat with Magia'));launcher.innerHTML='<img src="/img/sol.svg" alt="" width="24" height="24">Magia';float.prepend(launcher);
  function makeChat(){
 // Local nearest-neighbour intent classifier. No guest messages leave the browser.
 const clean=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[^a-z0-9]+/g,' ').trim()
@@ -186,9 +186,9 @@ function parse(q){
  return {room,n,limit:money?+money[1]*1000:0,kitchen:/\b(cocina\w*|kitchen\w*|cook)\b/.test(s)&&!/(sin cocina|no kitchen)/.test(s),sea:/\b(mar|bahia|ocean|sea|bay|vista)\b/.test(s),double:/\b(2 camas|2 beds|2 double|separate beds)/.test(s),s}
 }
 function start({units,current,price,en}){
- const t=(a,b)=>en?b:a,root=en?'/LMDA.io/en/':'/LMDA.io/',base='https://engine.lobbypms.com/la-magia-del-atardecer'
+ const t=(a,b)=>en?b:a,root=en?'/en/':'/',base='https://engine.lobbypms.com/la-magia-del-atardecer'
  const panel=document.createElement('dialog');panel.id='magia35';panel.lang=en?'en':'es';panel.setAttribute('aria-labelledby','m35title');panel.setAttribute('data-lenis-prevent','')
- panel.innerHTML=`<div class="m35head"><img src="/LMDA.io/img/sol.svg" width="40" height="40" alt=""><div><strong id="m35title">Magia</strong><small>${t('Anfitriona virtual','Virtual host')}</small></div><button type="button" class="m35reset">${t('Reiniciar','Reset')}</button><button type="button" class="m35x" aria-label="${t('Cerrar','Close')}">×</button></div><div class="m35log" role="log" aria-live="polite"></div><div class="m35quick"></div><form><input required maxlength="250" autocomplete="off" aria-label="${t('Pregunta para Magia','Ask Magia')}" placeholder="${t('Escribe tu pregunta…','Ask me a question…')}"><button aria-label="${t('Enviar','Send')}">↑</button></form><a class="m35wa" target="_blank" rel="noopener" data-track="whatsapp_click">${t('Hablar con el equipo por WhatsApp','Chat with our team on WhatsApp')} ↗</a>`
+ panel.innerHTML=`<div class="m35head"><img src="/img/sol.svg" width="40" height="40" alt=""><div><strong id="m35title">Magia</strong><small>${t('Anfitriona virtual','Virtual host')}</small></div><button type="button" class="m35reset">${t('Reiniciar','Reset')}</button><button type="button" class="m35x" aria-label="${t('Cerrar','Close')}">×</button></div><div class="m35log" role="log" aria-live="polite"></div><div class="m35quick"></div><form><input required maxlength="250" autocomplete="off" aria-label="${t('Pregunta para Magia','Ask Magia')}" placeholder="${t('Escribe tu pregunta…','Ask me a question…')}"><button aria-label="${t('Enviar','Send')}">↑</button></form><a class="m35wa" target="_blank" rel="noopener" data-track="whatsapp_click">${t('Hablar con el equipo por WhatsApp','Chat with our team on WhatsApp')} ↗</a>`
  document.body.append(panel)
  const el=s=>panel.querySelector(s),log=el('.m35log'),quick=el('.m35quick'),input=el('input')
  let n,selected,filters
@@ -206,7 +206,7 @@ function start({units,current,price,en}){
  menu();wa()
  }
  function card(i){
- const u=units[i],box=add('div','',log,'m35card'),row=add('div','',box),im=add('img','',row);im.alt='';im.src='/LMDA.io/'+u.img
+ const u=units[i],box=add('div','',log,'m35card'),row=add('div','',box),im=add('img','',row);im.alt='';im.src='/'+u.img
  const title=add('div','',row);add('strong',u.name,title);add('small',t('Máximo ','Up to ')+u.max+t(' huéspedes',' guests'),title)
  add('p',u.beds+' · '+u.view+'. '+(i===4?t('Baño privado exterior. Nevera y cafetera, sin cocina.','Private external bathroom. Fridge and coffee maker, no kitchen.'):t('Cocina y baño privados.','Private kitchen and bathroom.')),box)
  add('small',t('Por noche · ','Per night · ')+price(i,n||1),box)

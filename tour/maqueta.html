@@ -30,8 +30,8 @@ main{padding:15px 16px}.gallery{grid-template-columns:1fr;gap:24px}.brand{font-s
 #stage{height:clamp(310px,105vw,58vh)}#photo{height:clamp(220px,68vw,50vh)}.bottom{align-items:start;flex-direction:column}#strip{margin-bottom:10px}button{padding:7px 12px}.tools button{width:36px;height:36px;min-height:36px}
 }
 </style><style id="dorada">:root{--glaze:#1a1814c7;--ivory:#F2EBDD;--deep:#0D0C0A}body{background:#0D0C0A}#loading,#movie{background:#0D0C0A}header button,footer button,#zones button,#dest button,#nav,#tools button,#zoom{border-radius:2px}#dest button[aria-pressed=true],footer button[aria-pressed=true],#zones [aria-pressed=true],.primary{background:#C2A064!important;color:#0D0C0A!important;border-color:#C2A064}#nav,footer button,#tools button{border-color:#C2A06490}button:focus-visible{outline:2px solid #C2A064;outline-offset:2px}</style><style>
-@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular_Italic.woff);font-style:italic}
-@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}
+@font-face{font-family:Gar;src:url(/fonts/CormorantGaramond_400Regular_Italic.woff);font-style:italic}
+@font-face{font-family:Jost;src:url(/fonts/Jost_400Regular.woff)}
 body{font-family:Jost,Arial,sans-serif;color:#F2EBDD}h1,h2{font-family:Gar,Georgia,serif;font-style:italic}
 button{border-radius:1px;border-color:#8c6f3a}p,#caption,.bottom{color:#ddd4c3}small{color:#c2a064}
 #strip button.active,button.active,button:hover,button:focus-visible{border-color:#C2A064;background:#C2A064;color:#0D0C0A;box-shadow:none}
@@ -40,13 +40,13 @@ button{border-radius:1px;border-color:#8c6f3a}p,#caption,.bottom{color:#ddd4c3}s
 </style></head>
 <body><main><header><div class="brand"><svg viewBox="-46 -46 92 84" width="56" stroke="#ab4b2c" stroke-linecap="round" stroke-width="3" fill="none" aria-hidden="true"><path d="M-24 1a24 24 0 0 1 48 0M-42 0h8M-35 -19l7 4M-21 -36l4 7M0 -42v8M21 -36l-4 7M35 -19l-7 4M42 0h-8"/><path d="M-42 7H42M-31 17H31M-15 27H15" stroke="#18463b"/></svg><div>LA MAGIA DEL ATARDECER<small>Taganga · Santa Marta</small></div></div><h1>Studio 1</h1></header>
 <div class="gallery"><section><nav><div class="tools"><button style="width:auto;font-size:14px;padding-inline:18px" class="active" id="three">Maqueta 3D</button><button style="width:auto;font-size:14px;padding-inline:18px" id="two">Plano</button></div><div class="tools" id="controls"><button id="out" aria-label="Alejar">−</button><button id="in" aria-label="Acercar">+</button><button id="reset" aria-label="Restablecer vista">↺</button></div></nav>
-<div id="stage"><img id="still" hidden src="/LMDA.io/tour/texture-9314a31b201104.jpeg" alt="Vista en perspectiva de la maqueta"><canvas aria-label="Vista interactiva del estudio. Gira con las flechas." tabindex="0"></canvas><img id="map" alt="Planta amoblada y medidas del colchón" hidden src="/LMDA.io/tour/texture-072d458d0cc43b.png"></div>
+<div id="stage"><img id="still" hidden src="/tour/texture-9314a31b201104.jpeg" alt="Vista en perspectiva de la maqueta"><canvas aria-label="Vista interactiva del estudio. Gira con las flechas." tabindex="0"></canvas><img id="map" alt="Planta amoblada y medidas del colchón" hidden src="/tour/texture-072d458d0cc43b.png"></div>
 <div id="spots"><button id="all">General</button><button id="bed">Cama</button><button id="kit">Cocina</button><button id="desk">Escritorio</button><button id="bath">Baño</button></div><p id="tip">Elige una zona para ver su foto. Arrastra la maqueta para girarla.</p></section>
 <section><div class="row" style="margin:0 0 8px;min-height:40px"><small id="count"></small><div class="tools"><button id="prev" class="arrow" aria-label="Foto anterior">‹</button><button id="next" class="arrow" aria-label="Siguiente foto">›</button></div></div>
 <img id="photo" alt=""><div id="strip"></div><div aria-live="polite"><small>Fotografías del estudio</small><h2 id="title"></h2><p id="caption"></p></div></section></div>
 <div class="bottom"><span>Distribución orientativa. La separación entre la base de la cama y la cocina está pendiente de medición.</span><span>Ancho confirmado del colchón · 1,40 m</span></div></main>
 <script>
-const $=id=>document.getElementById(id),pics=["/LMDA.io/tour/texture-3c3217875aff92.jpeg","/LMDA.io/tour/texture-2f9da5d79b9e71.jpeg","/LMDA.io/tour/texture-bd10a3d5038e7f.jpeg","/LMDA.io/tour/texture-39c6fe8b78082d.jpeg","/LMDA.io/tour/texture-08e11f5048a5fe.jpeg","/LMDA.io/tour/texture-d9287af64b3a13.jpeg"],items=[
+const $=id=>document.getElementById(id),pics=["/tour/texture-3c3217875aff92.jpeg","/tour/texture-2f9da5d79b9e71.jpeg","/tour/texture-bd10a3d5038e7f.jpeg","/tour/texture-39c6fe8b78082d.jpeg","/tour/texture-08e11f5048a5fe.jpeg","/tour/texture-d9287af64b3a13.jpeg"],items=[
 ["Vista general","El tapete verde marca el paso entre la base redonda de la cama y el mesón de la cocina."],
 ["Cocina","El lavaplatos está junto a la entrada. La nevera queda debajo de la estufa de dos puestos."],
 ["Espacio de trabajo","El escritorio está frente a los pies de la cama. A su izquierda se ve el clóset, junto al acceso al baño."],
@@ -74,7 +74,7 @@ $('two').onclick=()=>mode(true);$('three').onclick=()=>mode(false)
 async function build(){
  const gl=canvas.getContext("webgl2",{alpha:true,antialias:true,preserveDrawingBuffer:true,premultipliedAlpha:false})
  if(!gl)throw Error("Sin WebGL")
- const asset=await fetch('/LMDA.io/tour/maqueta37.bin');if(!asset.ok)throw Error('Model unavailable');const bin=new Uint8Array(await asset.arrayBuffer());
+ const asset=await fetch('/tour/maqueta37.bin');if(!asset.ok)throw Error('Model unavailable');const bin=new Uint8Array(await asset.arrayBuffer());
  const buf=await new Response(new Blob([bin]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer()
  const [n,t]=new Uint32Array(buf,0,2)
  function prog(v,f){

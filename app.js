@@ -3,7 +3,7 @@
 const $=s=>document.querySelector(s),$$=s=>Array.from(document.querySelectorAll(s));
 const {photos,figures,lang,unitName='Studio 1',tour}=JSON.parse($('#assets').textContent);
 const en=lang==='en', L=(es,uk)=>en?uk:es;
-const cabin=tour==='/LMDA.io/cab/',mar=tour==='/LMDA.io/mar/',third=cabin||mar||tour==='/LMDA.io/tres/',second=third||tour==='/LMDA.io/dos/';
+const cabin=tour==='/cab/',mar=tour==='/mar/',third=cabin||mar||tour==='/tres/',second=third||tour==='/dos/';
 const home=!!$('.opening'),reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
 const gs=window.gsap,ST=window.ScrollTrigger;
 if(gs&&ST)gs.registerPlugin(ST);
@@ -169,7 +169,7 @@ function compareViews(){
  function change(n){
   lastZone=second?[0,1,2,4,3,5][n]:n;
   photo.alt=points[n]+' · '+L('foto real','photograph');render.alt=points[n]+' · 3D';
-  photo.src=second?photos[(cabin?[4,0,5,6,7,17]:[0,4,5,6,7,3])[n]][0]:'/LMDA.io/img/'+shots[n]+'.webp';render.src=mar&&n===3?'/LMDA.io/mar/table3d.webp':second?tour+'f'+[0,1,2,4,3,5][n]+'.webp':'/LMDA.io/img/vista-'+n+'.webp';
+  photo.src=second?photos[(cabin?[4,0,5,6,7,17]:[0,4,5,6,7,3])[n]][0]:'/img/'+shots[n]+'.webp';render.src=mar&&n===3?'/mar/table3d.webp':second?tour+'f'+[0,1,2,4,3,5][n]+'.webp':'/img/vista-'+n+'.webp';
   Array.from(bar.children).forEach((bt,i)=>bt.setAttribute('aria-pressed',String(n===i)));
   $('#vlabel').textContent=unitName+' · '+points[n];
   if(!reduced)cmp.querySelector('.split').animate([{opacity:.5},{opacity:1}],{duration:340})
@@ -227,7 +227,7 @@ function showView(id){
   let el=document.createElement('iframe');
   el.title=label;frame.className='loading';el.allow='fullscreen';el.allowFullscreen=true;
   if(second)el.src=(type==='model'?tour+'model-'+lang+'.html':type==='walk'&&window.DecompressionStream?tour+'walk.html':tour)+'?lang='+lang+'&zone='+lastZone;
-  else el.src=(type==='photos'?'/LMDA.io/tour/real.html':type==='pano'||(type==='walk'&&!window.DecompressionStream)?'/LMDA.io/tour/pano.html':type==='walk'?'/LMDA.io/tour/':'/LMDA.io/tour/maqueta.html')+'?lang='+lang+'&zone='+lastZone+(type==='walk'&&new URLSearchParams(location.search).get('visita')==='prueba'?'&comprobar=1':'');
+  else el.src=(type==='photos'?'/tour/real.html':type==='pano'||(type==='walk'&&!window.DecompressionStream)?'/tour/pano.html':type==='walk'?'/tour/':'/tour/maqueta.html')+'?lang='+lang+'&zone='+lastZone+(type==='walk'&&new URLSearchParams(location.search).get('visita')==='prueba'?'&comprobar=1':'');
   el.onload=()=>{
    frame.classList.remove('loading');
    try{el.contentWindow.addEventListener('keydown',e=>{if(e.code==='Escape'&&!el.contentDocument.pointerLockElement&&el.contentDocument.querySelector('#help:not([hidden]),#cinema:not([hidden])')===null)dialog.close()},true);
@@ -236,7 +236,7 @@ function showView(id){
   };
   frame.append(el)
  }else{
-  const el=new Image();el.src=src.startsWith('/')||src.startsWith('https://')?src:'/LMDA.io/img/'+src;el.alt=label;el.tabIndex=0;el.title=L('Ampliar o reducir','Zoom in or out');el.onclick=()=>frame.classList.toggle('zoom');el.onkeydown=e=>{if(e.code==='Enter')el.click()};frame.append(el);
+  const el=new Image();el.src=src.startsWith('/')||src.startsWith('https://')?src:'/img/'+src;el.alt=label;el.tabIndex=0;el.title=L('Ampliar o reducir','Zoom in or out');el.onclick=()=>frame.classList.toggle('zoom');el.onkeydown=e=>{if(e.code==='Enter')el.click()};frame.append(el);
  }
  tabs.querySelector('[aria-pressed=true]')?.scrollIntoView({inline:'nearest',block:'nearest'});track('explore_view',{view_type:id})
 }

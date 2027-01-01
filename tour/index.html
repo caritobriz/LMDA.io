@@ -110,7 +110,7 @@ dt{font-weight:650}dd{margin:0;color:#344c43}
  #placeName,.logo{display:none}
  .id .mini{font-size:8px}h1{font-size:23px}
 }
-@font-face{font-family:Jost;src:url(/LMDA.io/fonts/Jost_400Regular.woff)}@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular.woff)}:root{--glaze:rgba(26,23,19,.72);--deep:#2a251c;--ivory:#fffaee}html,body{font-family:Jost,sans-serif;background:#201f1b}button{font-weight:400}h1,h2{font-family:Gar,Georgia,serif}.mini{font-weight:400;letter-spacing:.23em}.menu button,.primary,#oldbar button{font-weight:400}.logo{display:none}#dest button{font-weight:400}#dest button[aria-pressed=true]{background:#fff7e8;color:#28241b}#loading{background:#25231e}#diagnosis{position:fixed;top:20%;z-index:35;left:50%;transform:translateX(-50%);border:1px solid #c2a064aa;color:#f2ebdd;font:400 16px/1.35 Jost,sans-serif;max-width:86%;white-space:normal;text-align:center;width:max-content;padding:10px 22px;border-radius:18px;background:#181612ed}
+@font-face{font-family:Jost;src:url(/fonts/Jost_400Regular.woff)}@font-face{font-family:Gar;src:url(/fonts/CormorantGaramond_400Regular.woff)}:root{--glaze:rgba(26,23,19,.72);--deep:#2a251c;--ivory:#fffaee}html,body{font-family:Jost,sans-serif;background:#201f1b}button{font-weight:400}h1,h2{font-family:Gar,Georgia,serif}.mini{font-weight:400;letter-spacing:.23em}.menu button,.primary,#oldbar button{font-weight:400}.logo{display:none}#dest button{font-weight:400}#dest button[aria-pressed=true]{background:#fff7e8;color:#28241b}#loading{background:#25231e}#diagnosis{position:fixed;top:20%;z-index:35;left:50%;transform:translateX(-50%);border:1px solid #c2a064aa;color:#f2ebdd;font:400 16px/1.35 Jost,sans-serif;max-width:86%;white-space:normal;text-align:center;width:max-content;padding:10px 22px;border-radius:18px;background:#181612ed}
 </style><style id="dorada">:root{--glaze:#1a1814c7;--ivory:#F2EBDD;--deep:#0D0C0A}body{background:#0D0C0A}#loading,#movie{background:#0D0C0A}header button,footer button,#zones button,#dest button,#nav,#tools button,#zoom{border-radius:2px}#dest button[aria-pressed=true],footer button[aria-pressed=true],#zones [aria-pressed=true],.primary{background:#C2A064!important;color:#0D0C0A!important;border-color:#C2A064}#nav,footer button,#tools button{border-color:#C2A06490}button:focus-visible{outline:2px solid #C2A064;outline-offset:2px}</style></head>
 <body>
 <main id="scene">
@@ -620,7 +620,7 @@ void main(){
 
 `;
 async function decodeModel(){
- const asset=await fetch('/LMDA.io/tour/index37.bin');if(!asset.ok)throw Error('Model unavailable');const bytes=new Uint8Array(await asset.arrayBuffer());
+ const asset=await fetch('/tour/index37.bin');if(!asset.ok)throw Error('Model unavailable');const bytes=new Uint8Array(await asset.arrayBuffer());
  const buf=await new Response(new Blob([bytes]).stream().pipeThrough(new DecompressionStream("gzip"))).arrayBuffer();
  const [nv,nt]=new Uint32Array(buf,0,2);
  if(8+nv*16+nt*12!==buf.byteLength)throw Error('Geometría incompleta');

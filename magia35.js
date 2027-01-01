@@ -47,9 +47,9 @@ export function parse(q){
  return {room,n,limit:money?+money[1]*1000:0,kitchen:/\b(cocina\w*|kitchen\w*|cook)\b/.test(s)&&!/(sin cocina|no kitchen)/.test(s),sea:/\b(mar|bahia|ocean|sea|bay|vista)\b/.test(s),double:/\b(2 camas|2 beds|2 double|separate beds)/.test(s),s}
 }
 export function start({units,current,price,en}){
- const t=(a,b)=>en?b:a,root=en?'/LMDA.io/en/':'/LMDA.io/',base='https://engine.lobbypms.com/la-magia-del-atardecer'
+ const t=(a,b)=>en?b:a,root=en?'/en/':'/',base='https://engine.lobbypms.com/la-magia-del-atardecer'
  const panel=document.createElement('dialog');panel.id='magia35';panel.lang=en?'en':'es';panel.setAttribute('aria-labelledby','m35title');panel.setAttribute('data-lenis-prevent','')
- panel.innerHTML=`<div class="m35head"><img src="/LMDA.io/img/sol.svg" width="40" height="40" alt=""><div><strong id="m35title">Magia</strong><small>${t('Anfitriona virtual','Virtual host')}</small></div><button type="button" class="m35reset">${t('Reiniciar','Reset')}</button><button type="button" class="m35x" aria-label="${t('Cerrar','Close')}">×</button></div><div class="m35log" role="log" aria-live="polite"></div><div class="m35quick"></div><form><input required maxlength="250" autocomplete="off" aria-label="${t('Pregunta para Magia','Ask Magia')}" placeholder="${t('Escribe tu pregunta…','Ask me a question…')}"><button aria-label="${t('Enviar','Send')}">↑</button></form><a class="m35wa" target="_blank" rel="noopener" data-track="whatsapp_click">${t('Hablar con el equipo por WhatsApp','Chat with our team on WhatsApp')} ↗</a>`
+ panel.innerHTML=`<div class="m35head"><img src="/img/sol.svg" width="40" height="40" alt=""><div><strong id="m35title">Magia</strong><small>${t('Anfitriona virtual','Virtual host')}</small></div><button type="button" class="m35reset">${t('Reiniciar','Reset')}</button><button type="button" class="m35x" aria-label="${t('Cerrar','Close')}">×</button></div><div class="m35log" role="log" aria-live="polite"></div><div class="m35quick"></div><form><input required maxlength="250" autocomplete="off" aria-label="${t('Pregunta para Magia','Ask Magia')}" placeholder="${t('Escribe tu pregunta…','Ask me a question…')}"><button aria-label="${t('Enviar','Send')}">↑</button></form><a class="m35wa" target="_blank" rel="noopener" data-track="whatsapp_click">${t('Hablar con el equipo por WhatsApp','Chat with our team on WhatsApp')} ↗</a>`
  document.body.append(panel)
  const el=s=>panel.querySelector(s),log=el('.m35log'),quick=el('.m35quick'),input=el('input')
  let n,selected,filters
@@ -67,7 +67,7 @@ export function start({units,current,price,en}){
  menu();wa()
  }
  function card(i){
- const u=units[i],box=add('div','',log,'m35card'),row=add('div','',box),im=add('img','',row);im.alt='';im.src='/LMDA.io/'+u.img
+ const u=units[i],box=add('div','',log,'m35card'),row=add('div','',box),im=add('img','',row);im.alt='';im.src='/'+u.img
  const title=add('div','',row);add('strong',u.name,title);add('small',t('Máximo ','Up to ')+u.max+t(' huéspedes',' guests'),title)
  add('p',u.beds+' · '+u.view+'. '+(i===4?t('Baño privado exterior. Nevera y cafetera, sin cocina.','Private external bathroom. Fridge and coffee maker, no kitchen.'):t('Cocina y baño privados.','Private kitchen and bathroom.')),box)
  add('small',t('Por noche · ','Per night · ')+price(i,n||1),box)

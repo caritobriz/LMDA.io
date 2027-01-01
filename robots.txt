@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://caritobriz.github.io/LMDA.io/sitemap.xml
+Sitemap: https://lamagiadelatardecer.com/sitemap.xml

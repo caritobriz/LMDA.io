@@ -1,7 +1,7 @@
 (()=>{
 // Use the same 3D geometry, with precomputed vertex lighting, when WebGL 2 is unavailable.
 async function software(){
- const [model,res]=await Promise.all([decodeModel(),fetch('/LMDA.io/tres/color.bin')]);
+ const [model,res]=await Promise.all([decodeModel(),fetch('/tres/color.bin')]);
  if(!res.ok)throw Error('light map');
  const {nv,buf}=model,ctx=view.getContext('2d',{alpha:false});
  const rgb=new Uint8Array(await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer());
@@ -104,7 +104,7 @@ async function software(){
 }
 const view=document.querySelector('#orbit2'),visible=()=>!document.hidden,focal=r=>Math.min(2.65*r,2.54)
 async function decodeModel(){
- const res=await fetch('/LMDA.io/tres/mini.bin'),buf=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
+ const res=await fetch('/tres/mini.bin'),buf=await new Response(res.body.pipeThrough(new DecompressionStream('gzip'))).arrayBuffer()
  return {buf,nv:new DataView(buf).getUint32(0,true)}
 }
 const box=document.querySelector('#atlas2'),buttons=[...box.querySelectorAll('[data-part]')],out=box.querySelector('output')

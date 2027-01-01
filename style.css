@@ -1,7 +1,7 @@
-@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular.woff) format("woff");font-display:swap}
-@font-face{font-family:Gar;src:url(/LMDA.io/fonts/CormorantGaramond_400Regular_Italic.woff) format("woff");font-style:italic;font-display:swap}
-@font-face{font-family:DM;src:url(/LMDA.io/fonts/DMSans_400Regular.woff) format("woff");font-display:swap}
-@font-face{font-family:DM;src:url(/LMDA.io/fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
+@font-face{font-family:Gar;src:url(/fonts/CormorantGaramond_400Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:Gar;src:url(/fonts/CormorantGaramond_400Regular_Italic.woff) format("woff");font-style:italic;font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/DMSans_400Regular.woff) format("woff");font-display:swap}
+@font-face{font-family:DM;src:url(/fonts/DMSans_700Bold.woff) format("woff");font-weight:700;font-display:swap}
 :root{--paper:#faf7ef;--ink:#1c3d34;--deep:#112f29;--copper:#ab4726;--warm:#ba512a;--rule:#d5cdbf;--display:Gar,Georgia,serif;--edge:clamp(22px,5vw,104px);--space:clamp(70px,8.5vw,175px);--header:98px}
 *{box-sizing:border-box}html,body{margin:0;background:var(--paper);color:var(--ink);font:100%/1.55 DM,Arial,sans-serif;-webkit-font-smoothing:antialiased}body{overflow-x:clip}body.modal{overflow:hidden!important}
 [hidden]{display:none!important}button,a,summary{-webkit-tap-highlight-color:transparent;touch-action:manipulation;cursor:pointer}

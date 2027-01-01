@@ -1,6 +1,6 @@
 // [centre X, centre Z, camera distance, heading, elevation, target height]
 window.focusZones=function({box,view,out,render,choose}){
- const unit=location.pathname.split('/')[2],en=document.documentElement.lang==='en',L=(a,b)=>en?b:a
+ const unit=location.pathname.split('/')[1],en=document.documentElement.lang==='en',L=(a,b)=>en?b:a
  const [home,targets,shots]={
  dos:[[1.86,2.95,10.6,.68,.88,.56],[[2.62,1.84,5.2,.92,.99,.6],[.99,4.82,5.2,-.58,1.07,.64],[1,1.85,4.32,-.48,1.16,.58],[2.92,4.93,4.88,.4,1.18,.55]],['descanso.webp','cocina-real.webp','escritorio.webp','bano.webp']],
  tres:[[0,2.8,14,.43,.95,.57],[[2.4,4.1,7.8,-.29,.94,.8],[-1.89,2,6.56,-.73,1.03,.65],[3.13,.88,6.37,2.84,1,.72],[-1.59,4.4,5.89,.28,1.26,.58]],['cama.jpg','cocina.jpg','mesa.jpg','ducha.jpg']],
@@ -24,7 +24,7 @@ window.focusZones=function({box,view,out,render,choose}){
   buttons.forEach((b,j)=>b.setAttribute('aria-pressed',String(i===j)))
   out.textContent=i<0?L('Arrastra para girar. Elige una zona para acercarte y ver su foto.','Drag to rotate. Select a spot to zoom in and see its photo.'):buttons[i].dataset.note
   photo.hidden=i<0
-  if(i>=0){img.src=unit==='mar'&&shots[i]==='bath.webp'?'/LMDA.io/media31/mar-bath-560.webp':'/LMDA.io/'+unit+'/'+shots[i];img.alt=unit==='mar'&&i===2?L('Mesa frente a la bahía','Table facing the bay'):buttons[i].textContent;photo.setAttribute('aria-label',L('Ampliar foto de ','Enlarge photo of ')+img.alt)}
+  if(i>=0){img.src=unit==='mar'&&shots[i]==='bath.webp'?'/media31/mar-bath-560.webp':'/'+unit+'/'+shots[i];img.alt=unit==='mar'&&i===2?L('Mesa frente a la bahía','Table facing the bay'):buttons[i].textContent;photo.setAttribute('aria-label',L('Ampliar foto de ','Enlarge photo of ')+img.alt)}
   const snap=matchMedia('(prefers-reduced-motion: reduce)').matches||!window.WebGL2RenderingContext
   function step(now){
    const t=snap?1:Math.min(1,(now-time)/590),k=t*t*(3-2*t)

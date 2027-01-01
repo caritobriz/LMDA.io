@@ -28,7 +28,7 @@
 .hill-stage{position:relative;isolation:isolate;overflow:hidden;height:clamp(380px,64svh,780px);background:radial-gradient(ellipse at 50% 58%,#564332,#261f17 55%,#161310)}
 .hill canvas,.hill-bg{width:100%;height:100%;display:block;position:absolute;inset:0;touch-action:none;cursor:grab}
 .hill canvas:active{cursor:grabbing}
-.hill-bg{background:url('/LMDA.io/img/bahia.jpg') center/cover;opacity:0}
+.hill-bg{background:url('/img/bahia.jpg') center/cover;opacity:0}
 .hill-tools,.hill output{position:absolute;right:14px;top:14px}
 .hill output{left:14px;right:auto;background:#100f0cd9;color:#f2ebdd;padding:8px 14px;font-size:15px}
 .hill-bar{margin-top:12px}.hill-bar input{width:100%;min-width:32px;flex:1;accent-color:#d3b47d;height:36px;cursor:pointer}
